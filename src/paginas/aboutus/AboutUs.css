@@ -706,6 +706,15 @@
   max-height: 75px;
 }
 
+/* Grundfos: logo blanco sobre transparente → invertir para que se vea sobre fondo blanco */
+.client-logo-grundfos {
+  filter: invert(1) grayscale(100%) opacity(0.7);
+}
+
+.client-logo-card:hover .client-logo-grundfos {
+  filter: invert(1) opacity(1);
+}
+
 /* Galan Alliance Highlight */
 .galan-alliance-highlight {
   margin-top: 2.5rem;

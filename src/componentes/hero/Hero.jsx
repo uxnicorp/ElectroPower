@@ -4,6 +4,35 @@ import './Hero.css';
 import fondoHero from '../../assets/fondohero.jpg';
 import fondoHeroAlt from '../../assets/fondoheroalt.jpg';
 import { useNavigate } from "react-router-dom";
+import logoAkapol from '../../assets/logoakapol.png';
+import logoEdenor from '../../assets/logoedenor.png';
+import logoEdesur from '../../assets/logoedesur.png';
+import logoElena from '../../assets/logoelena.jpg';
+import logoGrundfos from '../../assets/logoGrundfos.png';
+import logoNovapaking from '../../assets/logonovapaking.png';
+import logoPraga from '../../assets/logopraga.png';
+import logoQuest from '../../assets/logoquest.png';
+import logoSmata from '../../assets/logosmata.png';
+import logoTerranova from '../../assets/logoterranova.png';
+import logoWoodbridge from '../../assets/logowoodbridge.png';
+import logoYpg from '../../assets/logoypg.png';
+import logoDilegno from '../../assets/logodilegno.png';
+
+const clientLogos = [
+  { src: logoAkapol, alt: 'Akapol' },
+  { src: logoEdenor, alt: 'Edenor' },
+  { src: logoEdesur, alt: 'Edesur' },
+  { src: logoElena, alt: 'Elena Dardas Administraciones', grayscale: true },
+  { src: logoGrundfos, alt: 'Grundfos', invert: true },
+  { src: logoNovapaking, alt: 'Novapaking' },
+  { src: logoPraga, alt: 'Praga' },
+  { src: logoQuest, alt: 'Quest School' },
+  { src: logoSmata, alt: 'SMATA' },
+  { src: logoTerranova, alt: 'Terranova' },
+  { src: logoWoodbridge, alt: 'Woodbridge' },
+  { src: logoYpg, alt: 'YPG' },
+  { src: logoDilegno, alt: 'Dilegno' },
+];
 
 const Hero = () => {
   const heroRef = useRef(null);
@@ -95,8 +124,18 @@ const Hero = () => {
           con tecnología, seguridad y compromiso.
         </p>
 
-        <div className="hero-phrase" ref={phraseRef}>
-          <p>Trabajamos junto a tu empresa. Impulsamos tu energía.</p>
+        <div className="hero-clients" ref={phraseRef}>
+          <p className="hero-clients-label">Empresas que confían en nosotros</p>
+          <div className="hero-clients-track-wrapper">
+            <div className="hero-clients-track">
+              {clientLogos.map((logo, i) => (
+                <img key={i} src={logo.src} alt={logo.alt} className={logo.invert ? 'logo-invert' : logo.grayscale ? 'logo-grayscale' : ''} />
+              ))}
+              {clientLogos.map((logo, i) => (
+                <img key={`dup-${i}`} src={logo.src} alt="" aria-hidden="true" className={logo.invert ? 'logo-invert' : logo.grayscale ? 'logo-grayscale' : ''} />
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="hero-buttons" ref={buttonsRef}>

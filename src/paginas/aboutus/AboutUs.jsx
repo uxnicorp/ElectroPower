@@ -20,6 +20,9 @@ import logoElena from '../../assets/logoelena.jpg';
 import logoPraga from '../../assets/logopraga.png';
 import logoSmata from '../../assets/logosmata.png';
 import logoTerranova from '../../assets/logoterranova.png';
+import logoWoodbridge from '../../assets/logowoodbridge.png';
+import logoGrundfos from '../../assets/logoGrundfos.png';
+import logoDilegno from '../../assets/logodilegno.png';
 
 const AboutUs = () => {
   const [imageActive, setImageActive] = useState(false);
@@ -399,6 +402,27 @@ const AboutUs = () => {
                 <img
                   src={logoTerranova}
                   alt="Terranova"
+                  className="client-logo"
+                />
+              </div>
+              <div className="client-logo-card">
+                <img
+                  src={logoWoodbridge}
+                  alt="Woodbridge"
+                  className="client-logo"
+                />
+              </div>
+              <div className="client-logo-card">
+                <img
+                  src={logoGrundfos}
+                  alt="Grundfos"
+                  className="client-logo client-logo-grundfos"
+                />
+              </div>
+              <div className="client-logo-card">
+                <img
+                  src={logoDilegno}
+                  alt="Dilegno"
                   className="client-logo"
                 />
               </div>
