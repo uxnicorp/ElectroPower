@@ -17,6 +17,7 @@ import logoTerranova from '../../assets/logoterranova.png';
 import logoWoodbridge from '../../assets/logowoodbridge.png';
 import logoYpg from '../../assets/logoypg.png';
 import logoDilegno from '../../assets/logodilegno.png';
+import logoCampagnoni from '../../assets/CAMPAGNONI.png';
 
 const clientLogos = [
   { src: logoAkapol, alt: 'Akapol' },
@@ -32,6 +33,7 @@ const clientLogos = [
   { src: logoWoodbridge, alt: 'Woodbridge' },
   { src: logoYpg, alt: 'YPG' },
   { src: logoDilegno, alt: 'Dilegno' },
+  { src: logoCampagnoni, alt: 'Campagnoni' },
 ];
 
 const Hero = () => {
