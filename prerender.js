@@ -124,7 +124,7 @@ const breadcrumbs = (path, name) => ({
 
 const ROUTES = {
   '/': {
-    title: 'Electricista en Buenos Aires y Zona Norte | ElectroPower',
+    title: 'ElectroPower | Electricista en Buenos Aires | Servicios Eléctricos',
     description:
       'Electricistas en Escobar y Zona Norte de Buenos Aires. Urgencias eléctricas 24 hs, instalaciones eléctricas, tableros y climatización. Presupuesto sin cargo.',
     keywords:
@@ -132,7 +132,7 @@ const ROUTES = {
     schemas: [LOCAL_BUSINESS],
   },
   '/servicios': {
-    title: 'Servicios Eléctricos en Buenos Aires | ElectroPower',
+    title: 'Servicios Eléctricos | Electricista en Buenos Aires y Zona Norte',
     description:
       'Instalaciones eléctricas domiciliarias, comerciales e industriales en Buenos Aires. Tableros eléctricos, media tensión, transformadores, climatización y urgencias 24 hs.',
     keywords:

@@ -9,8 +9,8 @@ import Terms from "./paginas/terms/Terms"
 import Noticias from "./paginas/noticias/Noticias.jsx";
 
 const PAGE_TITLES = {
-  "/": "ElectroPower | Servicios Electricos | Electricista en Buenos Aires y Zona Norte",
-  "/servicios": "Servicios Eléctricos en Buenos Aires | ElectroPower",
+  "/": "ElectroPower | Electricista en Buenos Aires | Servicios Eléctricos",
+  "/servicios": "Servicios Eléctricos | Electricista en Buenos Aires y Zona Norte",
   "/nosotros": "ElectroPower | Electricistas en Escobar y Zona Norte",
   "/noticias": "ElectroPower + Grupo Galán | Grupos Electrógenos 7 a 500 kVA",
   "/terminos": "Términos de Servicio y Política de Privacidad | ElectroPower",
@@ -24,7 +24,7 @@ function App() {
   useEffect(() => {
     document.title =
       PAGE_TITLES[location.pathname] ??
-      "Servicios Electricos | Electricista en Buenos Aires y Zona Norte";
+      "ElectroPower | Electricista en Buenos Aires | Servicios Eléctricos";
   }, [location.pathname]);
   
 
