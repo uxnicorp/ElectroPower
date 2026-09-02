@@ -69,6 +69,45 @@ const Location = () => {
                 </div>
               </div>
             </div>
+
+            <div className="info-card coverage-card">
+              <h3 className="info-title">Zona de Cobertura</h3>
+              <p className="info-text">
+                Atendemos urgencias y obras en toda la{" "}
+                <strong>zona norte de Buenos Aires</strong>:
+              </p>
+              <ul className="coverage-list">
+                {[
+                  'Escobar',
+                  'Matheu',
+                  'Garín',
+                  'Belén de Escobar',
+                  'Ingeniero Maschwitz',
+                  'Loma Verde',
+                  'Maquinista Savio',
+                  'Pilar',
+                  'Tigre',
+                  'San Fernando',
+                  'San Isidro',
+                  'Vicente López',
+                  'CABA',
+                ].map((lugar) => (
+                  <li key={lugar} className="coverage-item">
+                    <svg
+                      className="coverage-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    {lugar}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <div className="location-map">

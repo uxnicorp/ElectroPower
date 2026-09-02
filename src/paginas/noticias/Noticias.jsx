@@ -2,7 +2,7 @@
 import "./Noticias.css";
 import Navbar from "../../componentes/navbar/Navbar.jsx";
 import Footer from "../../componentes/footer/Footer.jsx";
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import WhatsAppButton from "../../componentes/whatsappbutton/WhatsAppButton.jsx";
 import rayito from "../../assets/rayito.png"; 
 
@@ -328,7 +328,7 @@ const Noticias = () => {
             </p>
 
             <div className="lista-bloque fade-in-up delay-6">
-              <h3>Juntos brindamos soluciones integrales en:</h3>
+              <h2>Juntos brindamos soluciones integrales en:</h2>
               <ul>
                 <li>Venta y alquiler de grupos electrógenos</li>
                 <li>Instalación y puesta en marcha</li>
@@ -352,7 +352,7 @@ const Noticias = () => {
             {/* Enlace a Grupo Galán */}
             <div className="noticias-link fade-in-up delay-8">
               <a
-                href="http://grupogalan.com.ar/"
+                href="https://grupogalan.com.ar/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="link-galan"
@@ -382,7 +382,7 @@ const Noticias = () => {
                 </a>
 
                 <a
-                  href="http://grupogalan.com.ar/"
+                  href="https://grupogalan.com.ar/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="logo-card"
@@ -430,7 +430,7 @@ const Noticias = () => {
                 <ul className="noticias-list">
                   {gruposElectrogenos.items.map((item, idx) => (
                     <li key={idx}>
-                      <img src={rayito} alt="Check" className="item-rayito" />
+                      <img src={rayito} alt="" className="item-rayito" />
                       {item}
                     </li>
                   ))}
@@ -443,8 +443,10 @@ const Noticias = () => {
           <div className="noticias-banners">
             <div className="noticias-banner">
               <img
-                src="/grupogalan/electrogeno1.jpg"
-                alt="Grupo Electrógeno"
+                src="/grupogalan/electrogeno1.webp"
+                alt="Grupo Electrógeno Grupo Galán"
+                width="675"
+                height="1200"
                 loading="lazy"
                 decoding="async"
               />
@@ -452,8 +454,10 @@ const Noticias = () => {
 
             <div className="noticias-banner">
               <img
-                src="/grupogalan/electrogeno2.png"
-                alt="Grupo Electrógeno"
+                src="/grupogalan/electrogeno2.webp"
+                alt="Grupo Electrógeno Grupo Galán de alta potencia"
+                width="758"
+                height="1200"
                 loading="lazy"
                 decoding="async"
               />

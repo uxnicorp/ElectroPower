@@ -1,4 +1,3 @@
-import React from "react";
 import Navbar from "../../componentes/navbar/Navbar";
 import Hero from "../../componentes/hero/Hero";
 import HowWeWork from "../../componentes/howwework/HowWeWork";

@@ -32,6 +32,8 @@
   gap: 0.75rem;
   cursor: pointer;
   transition: transform var(--transition-fast);
+  text-decoration: none;
+  color: inherit;
 }
 
 .navbar-brand:hover {
@@ -82,7 +84,7 @@
   display: none;
 }
 
-.navbar-menu li button {
+.navbar-menu li :is(button, a) {
   font-family: var(--font-body);
   background: none;
   border: none;
@@ -94,9 +96,12 @@
   border-radius: var(--border-radius-md);
   transition: all var(--transition-fast);
   position: relative;
+  display: inline-block;
+  text-decoration: none;
+  text-align: left;
 }
 
-.navbar-menu li button::before {
+.navbar-menu li :is(button, a)::before {
   content: '';
   position: absolute;
   left: 0.5rem;
@@ -112,11 +117,11 @@
   transition: opacity var(--transition-normal);
 }
 
-.navbar-scrolled .navbar-menu li button {
+.navbar-scrolled .navbar-menu li :is(button, a) {
   color: var(--text-secondary);
 }
 
-.navbar-menu li button::after {
+.navbar-menu li :is(button, a)::after {
   content: '';
   position: absolute;
   bottom: 4px;
@@ -129,21 +134,21 @@
   border-radius: 2px;
 }
 
-.navbar-menu li button:not(.btn-contact):hover {
+.navbar-menu li :is(button, a):not(.btn-contact):hover {
   color: var(--amarillo-energia);
   background: rgba(255, 255, 255, 0.15);
 }
 
-.navbar-menu li button:not(.btn-contact):hover::before {
+.navbar-menu li :is(button, a):not(.btn-contact):hover::before {
   opacity: 1;
 }
 
-.navbar-scrolled .navbar-menu li button:not(.btn-contact):hover {
+.navbar-scrolled .navbar-menu li :is(button, a):not(.btn-contact):hover {
   color: var(--celeste-base);
   background: rgba(98, 195, 248, 0.1);
 }
 
-.navbar-menu li button:not(.btn-contact):hover::after {
+.navbar-menu li :is(button, a):not(.btn-contact):hover::after {
   width: 70%;
 }
 
@@ -363,7 +368,7 @@
     margin-bottom: 0.5rem;
   }
 
-  .navbar-menu li button {
+  .navbar-menu li :is(button, a) {
     width: 100%;
     text-align: left;
     padding: 1rem 1.25rem;
@@ -375,18 +380,18 @@
     transition: all var(--transition-normal);
   }
 
-  .navbar-menu li button::before {
+  .navbar-menu li :is(button, a)::before {
     content: '⚡';
     margin-right: 0.75rem;
     opacity: 0;
     transition: all var(--transition-normal);
   }
 
-  .navbar-menu li button::after {
+  .navbar-menu li :is(button, a)::after {
     display: none;
   }
 
-  .navbar-menu li button:not(.btn-contact):hover {
+  .navbar-menu li :is(button, a):not(.btn-contact):hover {
     background: rgba(255, 255, 255, 0.25);
     border-color: var(--amarillo-energia);
     color: var(--amarillo-energia) !important;
@@ -394,7 +399,7 @@
     box-shadow: 0 4px 15px rgba(255, 212, 59, 0.2);
   }
 
-  .navbar-menu li button:not(.btn-contact):hover::before {
+  .navbar-menu li :is(button, a):not(.btn-contact):hover::before {
     opacity: 1;
   }
 
@@ -468,14 +473,14 @@
     font-size: 1.3rem;
   }
 
-  .navbar-menu li button {
+  .navbar-menu li :is(button, a) {
     font-size: 1rem;
     padding: 0.9rem 1rem;
   }
 }
 
 @media (max-width: 992px) {
-  .navbar-menu li button {
+  .navbar-menu li :is(button, a) {
     padding-left: 36px;       
     background-position: 12px center !important;
     background-repeat: no-repeat;

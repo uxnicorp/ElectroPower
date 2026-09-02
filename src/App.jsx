@@ -8,10 +8,24 @@ import Pagina404 from "./paginas/pagina404/Pagina404";
 import Terms from "./paginas/terms/Terms"
 import Noticias from "./paginas/noticias/Noticias.jsx";
 
+const PAGE_TITLES = {
+  "/": "Electricista en Buenos Aires y Zona Norte | ElectroPower",
+  "/servicios": "Servicios Eléctricos en Buenos Aires | ElectroPower",
+  "/nosotros": "ElectroPower | Electricistas en Escobar y Zona Norte",
+  "/noticias": "ElectroPower + Grupo Galán | Grupos Electrógenos 7 a 500 kVA",
+  "/terminos": "Términos de Servicio y Política de Privacidad | ElectroPower",
+};
+
 function App() {
   
   const location = useLocation();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    document.title =
+      PAGE_TITLES[location.pathname] ??
+      "Electricista en Buenos Aires y Zona Norte | ElectroPower";
+  }, [location.pathname]);
   
 
   

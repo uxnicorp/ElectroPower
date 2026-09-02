@@ -75,7 +75,6 @@ async function optimizeImage(filePath) {
     console.log(`   Tamaño original: ${formatBytes(originalSize)}`);
     
     const image = sharp(filePath);
-    const metadata = await image.metadata();
     
     let optimized;
     

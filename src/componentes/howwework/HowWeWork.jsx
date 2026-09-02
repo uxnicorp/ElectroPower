@@ -1,5 +1,5 @@
 import './HowWeWork.css';
-import electricistaWork from '../../assets/ImagenHowWork.jpeg';
+import electricistaWork from '../../assets/ImagenHowWork.webp';
 import { useState } from 'react';
 
 const HowWeWork = () => {

@@ -6,6 +6,7 @@
   align-items: center;
   justify-content: flex-start;
   overflow: hidden;
+  background-image: url('../../assets/fondohero.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -97,6 +98,29 @@
   color: rgba(255, 255, 255, 0.95);
   margin-bottom: 2rem;
   font-weight: 400;
+}
+
+/* Badge de urgencias y zona de cobertura */
+.hero-urgencias {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1.4rem;
+  margin-bottom: 2rem;
+  background: rgba(255, 212, 59, 0.14);
+  border: 1px solid rgba(255, 212, 59, 0.45);
+  border-radius: var(--border-radius-full);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--text-white);
+  max-width: fit-content;
+}
+
+.hero-urgencias-icon {
+  font-size: 1rem;
 }
 
 /* Frase destacada */
@@ -292,6 +316,12 @@
 }
 
 /* Responsive */
+@media (max-width: 968px) {
+  .hero {
+    background-image: url('../../assets/fondoheroalt.webp');
+  }
+}
+
 @media (max-width: 768px) {
   .hero {
     min-height: 100svh;
@@ -316,6 +346,13 @@
   
   .hero-subtitle {
     font-size: 1.1rem;
+  }
+
+  .hero-urgencias {
+    font-size: 0.8rem;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
   }
   
   .hero-phrase {

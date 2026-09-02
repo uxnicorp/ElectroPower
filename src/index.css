@@ -72,6 +72,12 @@ html {
   font-size: 16px;
 }
 
+section[id],
+div[id="contact"],
+div[id="location"] {
+  scroll-margin-top: 90px;
+}
+
 body {
   margin: 0;
   padding: 0;

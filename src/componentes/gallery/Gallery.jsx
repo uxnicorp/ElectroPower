@@ -1,5 +1,29 @@
 import { useState } from 'react';
 import './Gallery.css';
+import img1 from '../../assets/imagenGaleria(1).webp';
+import img2 from '../../assets/imagenGaleria(2).webp';
+import img3 from '../../assets/imagenGaleria(3).webp';
+import img4 from '../../assets/imagenGaleria(4).webp';
+import img5 from '../../assets/imagenGaleria(5).webp';
+import img6 from '../../assets/imagenGaleria(6).webp';
+import img7 from '../../assets/imagenGaleria(7).webp';
+import img8 from '../../assets/imagenGaleria(8).webp';
+import img9 from '../../assets/imagenGaleria(9).webp';
+import img10 from '../../assets/imagenGaleria(10).webp';
+import img11 from '../../assets/imagenGaleria(11).webp';
+import img12 from '../../assets/imagenGaleria(12).webp';
+import img13 from '../../assets/imagenGaleria(13).webp';
+import img14 from '../../assets/imagenGaleria(14).webp';
+import img15 from '../../assets/imagenGaleria(15).webp';
+import img16 from '../../assets/imagenGaleria(16).webp';
+import img17 from '../../assets/imagenGaleria(17).webp';
+import img18 from '../../assets/imagenGaleria(18).webp';
+import img19 from '../../assets/imagenGaleria(19).webp';
+import img20 from '../../assets/imagenGaleria(20).webp';
+import img22 from '../../assets/imagenGaleria(22).webp';
+import img23 from '../../assets/imagenGaleria(23).webp';
+import img24 from '../../assets/imagenGaleria(24).webp';
+import img25 from '../../assets/imagenGaleria(25).webp';
 
 const Gallery = () => {
   const [selectedImage, setSelectedImage] = useState(null);
@@ -7,168 +31,168 @@ const Gallery = () => {
   const galleryImages = [
     {
       id: 1,
-      src: new URL('../../assets/imagenGaleria(1).jpg', import.meta.url).href,
+      src: img1,
       title: 'Instalaciones Eléctricas Industriales',
       description: 'Trabajos especializados en plantas industriales',
       category: 'industrial'
     },
     {
       id: 2,
-      src: new URL('../../assets/imagenGaleria(2).jpg', import.meta.url).href,
+      src: img2,
       title: 'Mantenimiento de Tableros',
       description: 'Revisión y mantenimiento preventivo',
       category: 'mantenimiento'
     },
     {
       id: 3,
-      src: new URL('../../assets/imagenGaleria(3).jpg', import.meta.url).href,
+      src: img3,
       title: 'Cableado Estructurado',
       description: 'Instalación de redes eléctricas',
       category: 'instalación'
     },
     {
       id: 4,
-      src: new URL('../../assets/imagenGaleria(4).jpg', import.meta.url).href,
+      src: img4,
       title: 'Proyectos Comerciales',
       description: 'Soluciones para locales y comercios',
       category: 'comercial'
     },
     {
       id: 5,
-      src: new URL('../../assets/imagenGaleria(5).jpg', import.meta.url).href,
+      src: img5,
       title: 'Instalación de Luminarias',
       description: 'Iluminación LED y sistemas eficientes',
       category: 'iluminación'
     },
     {
       id: 6,
-      src: new URL('../../assets/imagenGaleria(6).jpg', import.meta.url).href,
+      src: img6,
       title: 'Tableros Eléctricos',
       description: 'Montaje y puesta en marcha',
       category: 'instalación'
     },
     {
       id: 7,
-      src: new URL('../../assets/imagenGaleria(7).jpg', import.meta.url).href,
+      src: img7,
       title: 'Trabajos en Altura',
       description: 'Instalaciones de alta complejidad',
       category: 'industrial'
     },
     {
       id: 8,
-      src: new URL('../../assets/imagenGaleria(8).jpg', import.meta.url).href,
+      src: img8,
       title: 'Puesta a Tierra',
       description: 'Sistemas de protección eléctrica',
       category: 'seguridad'
     },
     {
       id: 9,
-      src: new URL('../../assets/imagenGaleria(9).jpg', import.meta.url).href,
+      src: img9,
       title: 'Automatización Industrial',
       description: 'Control y monitoreo de procesos',
       category: 'industrial'
     },
     {
       id: 10,
-      src: new URL('../../assets/imagenGaleria(10).jpg', import.meta.url).href,
+      src: img10,
       title: 'Instalaciones Residenciales',
       description: 'Proyectos para hogares y edificios',
       category: 'residencial'
     },
     {
       id: 11,
-      src: new URL('../../assets/imagenGaleria(11).jpg', import.meta.url).href,
+      src: img11,
       title: 'Mantenimiento Preventivo',
       description: 'Inspección y control de equipos',
       category: 'mantenimiento'
     },
     {
       id: 12,
-      src: new URL('../../assets/imagenGaleria(12).jpg', import.meta.url).href,
+      src: img12,
       title: 'Cableado Industrial',
       description: 'Tendido de cables de potencia',
       category: 'industrial'
     },
     {
       id: 13,
-      src: new URL('../../assets/imagenGaleria(13).jpg', import.meta.url).href,
+      src: img13,
       title: 'Instalación de Transformadores',
       description: 'Equipos de media y baja tensión',
       category: 'instalación'
     },
     {
       id: 14,
-      src: new URL('../../assets/imagenGaleria(14).jpg', import.meta.url).href,
+      src: img14,
       title: 'Sistemas de Emergencia',
       description: 'Grupos electrógenos y UPS',
       category: 'seguridad'
     },
     {
       id: 15,
-      src: new URL('../../assets/imagenGaleria(15).jpg', import.meta.url).href,
+      src: img15,
       title: 'Conexiones Eléctricas',
       description: 'Empalmes y terminaciones',
       category: 'instalación'
     },
     {
       id: 16,
-      src: new URL('../../assets/imagenGaleria(16).jpg', import.meta.url).href,
+      src: img16,
       title: 'Inspección de Instalaciones',
       description: 'Control de calidad y seguridad',
       category: 'mantenimiento'
     },
     {
       id: 17,
-      src: new URL('../../assets/imagenGaleria(17).jpg', import.meta.url).href,
+      src: img17,
       title: 'Obras en Construcción',
       description: 'Instalaciones desde cero',
       category: 'comercial'
     },
     {
       id: 18,
-      src: new URL('../../assets/imagenGaleria(18).jpg', import.meta.url).href,
+      src: img18,
       title: 'Gabinetes de Control',
       description: 'Armado e instalación',
       category: 'industrial'
     },
     {
       id: 19,
-      src: new URL('../../assets/imagenGaleria(19).jpg', import.meta.url).href,
+      src: img19,
       title: 'Iluminación Exterior',
       description: 'Alumbrado público y privado',
       category: 'iluminación'
     },
     {
       id: 20,
-      src: new URL('../../assets/imagenGaleria(20).jpg', import.meta.url).href,
+      src: img20,
       title: 'Medición y Análisis',
       description: 'Estudios de calidad de energía',
       category: 'mantenimiento'
     },
     {
       id: 21,
-      src: new URL('../../assets/imagenGaleria(22).jpeg', import.meta.url).href,
+      src: img22,
       title: 'Instalación Industrial en Altura',
       description: 'Trabajo en espacios industriales con máxima seguridad',
       category: 'industrial'
     },
     {
       id: 22,
-      src: new URL('../../assets/imagenGaleria(23).jpeg', import.meta.url).href,
+      src: img23,
       title: 'Equipo ElectroPower en Acción',
       description: 'Nuestro equipo trabajando en instalaciones deportivas',
       category: 'comercial'
     },
     {
       id: 23,
-      src: new URL('../../assets/imagenGaleria(24).jpeg', import.meta.url).href,
+      src: img24,
       title: 'Instalación de Transformador en Altura',
       description: 'Montaje de transformador trifásico con grúa hidráulica',
       category: 'industrial'
     },
     {
       id: 24,
-      src: new URL('../../assets/imagenGaleria(25).jpeg', import.meta.url).href,
+      src: img25,
       title: 'Instalación de Tablero Eléctrico Trifásico',
       description: 'Montaje de transformador de distribución en campo',
       category: 'instalación'

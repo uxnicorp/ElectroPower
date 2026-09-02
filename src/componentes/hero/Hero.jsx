@@ -1,23 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import './Hero.css';
-import fondoHero from '../../assets/fondohero.jpg';
-import fondoHeroAlt from '../../assets/fondoheroalt.jpg';
 import { useNavigate } from "react-router-dom";
 import logoAkapol from '../../assets/logoakapol.png';
 import logoEdenor from '../../assets/logoedenor.png';
 import logoEdesur from '../../assets/logoedesur.png';
-import logoElena from '../../assets/logoelena.jpg';
-import logoGrundfos from '../../assets/logoGrundfos.png';
-import logoNovapaking from '../../assets/logonovapaking.png';
-import logoPraga from '../../assets/logopraga.png';
-import logoQuest from '../../assets/logoquest.png';
+import logoElena from '../../assets/logoelena.webp';
+import logoGrundfos from '../../assets/logoGrundfos.webp';
+import logoNovapaking from '../../assets/logonovapaking.webp';
+import logoPraga from '../../assets/logopraga.webp';
+import logoQuest from '../../assets/logoquest.webp';
 import logoSmata from '../../assets/logosmata.png';
-import logoTerranova from '../../assets/logoterranova.png';
-import logoWoodbridge from '../../assets/logowoodbridge.png';
-import logoYpg from '../../assets/logoypg.png';
-import logoDilegno from '../../assets/logodilegno.png';
-import logoCampagnoni from '../../assets/CAMPAGNONI.png';
+import logoTerranova from '../../assets/logoterranova.webp';
+import logoWoodbridge from '../../assets/logowoodbridge.webp';
+import logoYpg from '../../assets/logoypg.webp';
+import logoDilegno from '../../assets/logodilegno.webp';
+import logoCampagnoni from '../../assets/CAMPAGNONI.webp';
 
 const clientLogos = [
   { src: logoAkapol, alt: 'Akapol' },
@@ -36,17 +34,23 @@ const clientLogos = [
   { src: logoCampagnoni, alt: 'Campagnoni' },
 ];
 
+const isPrerendered =
+  typeof document !== 'undefined' &&
+  document.getElementById('root')?.childElementCount > 0;
+
 const Hero = () => {
   const heroRef = useRef(null);
   const titleRef = useRef(null);
   const subtitleRef = useRef(null);
+  const urgenciasRef = useRef(null);
   const phraseRef = useRef(null);
   const buttonsRef = useRef(null);
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 968);
   const navigate = useNavigate();
   const goToServices = () => navigate("/servicios");
 
   useEffect(() => {
+    if (isPrerendered) return;
+
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
@@ -65,6 +69,15 @@ const Hero = () => {
           "-=0.4"
         )
         .from(
+          urgenciasRef.current,
+          {
+            y: 30,
+            opacity: 0,
+            duration: 0.6,
+          },
+          "-=0.35"
+        )
+        .from(
           [phraseRef.current, buttonsRef.current],
           {
             y: 30,
@@ -79,40 +92,12 @@ const Hero = () => {
     return () => ctx.revert();
   }, []);
 
-  useEffect(() => {
-    const handleResize = () => {
-      const newIsMobile = window.innerWidth <= 968;
-      console.log("Window width:", window.innerWidth, "isMobile:", newIsMobile);
-      setIsMobile(newIsMobile);
-    };
-
-    // Ejecutar al montar para establecer el estado inicial correcto
-    handleResize();
-
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
   const scrollToContact = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const scrollToServices = () => {
-    document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  console.log("fondoHero:", fondoHero);
-  console.log("fondoHeroAlt:", fondoHeroAlt);
-  console.log("isMobile:", isMobile);
-
   return (
-    <section
-      className="hero"
-      ref={heroRef}
-      style={{
-        backgroundImage: `url(${isMobile ? fondoHeroAlt : fondoHero})`,
-      }}
-    >
+    <section className="hero" ref={heroRef}>
       <div className="hero-overlay"></div>
       <div className="hero-content">
         <h1 className="hero-title" ref={titleRef}>
@@ -126,15 +111,20 @@ const Hero = () => {
           con tecnología, seguridad y compromiso.
         </p>
 
+        <div className="hero-urgencias" ref={urgenciasRef}>
+          <span className="hero-urgencias-icon" aria-hidden="true">⚡</span>
+          Urgencias eléctricas 24 hs · Escobar y Zona Norte
+        </div>
+
         <div className="hero-clients" ref={phraseRef}>
           <p className="hero-clients-label">Empresas que confían en nosotros</p>
           <div className="hero-clients-track-wrapper">
             <div className="hero-clients-track">
               {clientLogos.map((logo, i) => (
-                <img key={i} src={logo.src} alt={logo.alt} className={logo.invert ? 'logo-invert' : logo.grayscale ? 'logo-grayscale' : ''} />
+                <img key={i} src={logo.src} alt={logo.alt} loading="lazy" decoding="async" className={logo.invert ? 'logo-invert' : logo.grayscale ? 'logo-grayscale' : ''} />
               ))}
               {clientLogos.map((logo, i) => (
-                <img key={`dup-${i}`} src={logo.src} alt="" aria-hidden="true" className={logo.invert ? 'logo-invert' : logo.grayscale ? 'logo-grayscale' : ''} />
+                <img key={`dup-${i}`} src={logo.src} alt="" aria-hidden="true" loading="lazy" decoding="async" className={logo.invert ? 'logo-invert' : logo.grayscale ? 'logo-grayscale' : ''} />
               ))}
             </div>
           </div>
@@ -149,8 +139,6 @@ const Hero = () => {
           </button>
         </div>
       </div>
-
-      
     </section>
   );
 };

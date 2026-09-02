@@ -34,6 +34,7 @@ const Services = () => {
         "Reparaciones eléctricas",
       ],
       badge: "Especialidad",
+      id: "instalaciones",
     },
     {
       icon: (
@@ -60,6 +61,7 @@ const Services = () => {
         "Montaje especializado en altura",
       ],
       badge: "Confort",
+      id: "refrigeracion",
     },
     {
       icon: (
@@ -93,6 +95,7 @@ const Services = () => {
         "Entrega rápida y stock permanente",
       ],
       badge: "Materiales",
+      id: "materiales",
     },
     {
       icon: (
@@ -116,6 +119,7 @@ const Services = () => {
         "Armado de pilar para medidores trifásicos/monofásicos",
       ],
       badge: "Integral",
+      id: "construccion",
     },
     {
       icon: (
@@ -151,6 +155,7 @@ const Services = () => {
         "Transformadores de rebaje de 33.000 a 13.200 V y de 13.200 a 380 V",
       ],
       badge: "Industrial",
+      id: "transformadores",
     },
     {
       icon: (
@@ -182,6 +187,7 @@ const Services = () => {
         "Cumplimiento de normativas vigentes",
       ],
       badge: "Expertos",
+      id: "media-tension",
     },
   ];
 
@@ -224,7 +230,7 @@ const Services = () => {
       <div className="services-container">
         <div className="services-header">
           <span className="services-badge">Servicios Profesionales</span>
-          <h2 className="services-title">Nuestros Servicios Especializados</h2>
+          <h1 className="services-title">Nuestros Servicios Especializados</h1>
           <div className="services-divider"></div>
           <p className="services-subtitle">
             En <strong>ElectroPower</strong> ofrecemos soluciones eléctricas
@@ -245,17 +251,18 @@ const Services = () => {
           {services.map((service, index) => (
             <div
               key={index}
+              id={service.id}
               className="service-card"
               style={{ animationDelay: `${0.1 * (index + 1)}s` }}
             >
               <div className="service-badge">{service.badge}</div>
               <div className="service-icon">{service.icon}</div>
-              <h3 className="service-title">{service.title}</h3>
+              <h2 className="service-title">{service.title}</h2>
               <p className="service-description">{service.description}</p>
               <ul className="service-list">
                 {service.items.map((item, idx) => (
                   <li key={idx}>
-                    <img src={rayito} alt="Check" className="item-rayito" />
+                    <img src={rayito} alt="" className="item-rayito" />
                     {item}
                   </li>
                 ))}

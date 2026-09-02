@@ -4,25 +4,25 @@ import { useNavigate } from "react-router-dom";
 import Navbar from "../../componentes/navbar/Navbar";
 import Footer from "../../componentes/footer/Footer";
 import WhatsAppButton from "../../componentes/whatsappbutton/WhatsAppButton";
-import imagenNosotros1 from '../../assets/ImagenNosotros(1).jpeg';
-import imagenNosotros2 from '../../assets/ImagenNosotros(2).jpeg';
+import imagenNosotros1 from '../../assets/ImagenNosotros(1).webp';
+import imagenNosotros2 from '../../assets/ImagenNosotros(2).webp';
 import logo from '../../assets/logo.png';
-import edenorBg from '../../assets/edenor.jpg';
-import edesurBg from '../../assets/edesur.jpg';
+import edenorBg from '../../assets/edenor.webp';
+import edesurBg from '../../assets/edesur.webp';
 import logoEdenor from '../../assets/logoedenor.png';
 import logoEdesur from '../../assets/logoedesur.png';
 import logoGalan from '../../assets/grupogalan.png';
-import logoQuest from '../../assets/logoquest.png';
-import logoYPF from '../../assets/logoypg.png';
-import logoNovaPaking from '../../assets/logonovapaking.png';
+import logoQuest from '../../assets/logoquest.webp';
+import logoYPF from '../../assets/logoypg.webp';
+import logoNovaPaking from '../../assets/logonovapaking.webp';
 import logoAkapol from '../../assets/logoakapol.png';
-import logoElena from '../../assets/logoelena.jpg';
-import logoPraga from '../../assets/logopraga.png';
+import logoElena from '../../assets/logoelena.webp';
+import logoPraga from '../../assets/logopraga.webp';
 import logoSmata from '../../assets/logosmata.png';
-import logoTerranova from '../../assets/logoterranova.png';
-import logoWoodbridge from '../../assets/logowoodbridge.png';
-import logoGrundfos from '../../assets/logoGrundfos.png';
-import logoDilegno from '../../assets/logodilegno.png';
+import logoTerranova from '../../assets/logoterranova.webp';
+import logoWoodbridge from '../../assets/logowoodbridge.webp';
+import logoGrundfos from '../../assets/logoGrundfos.webp';
+import logoDilegno from '../../assets/logodilegno.webp';
 
 const AboutUs = () => {
   const [imageActive, setImageActive] = useState(false);
@@ -106,9 +106,9 @@ const AboutUs = () => {
         {/* Hero Section con imagen y contenido */}
         <div className="aboutus-hero">
           <div className="aboutus-hero-content">
-            <h2 className="aboutus-title">
+            <h1 className="aboutus-title">
               Energía, precisión y compromiso desde 2019
-            </h2>
+            </h1>
             <div className="aboutus-divider"></div>
 
             <div className="aboutus-subtitle">
@@ -187,9 +187,9 @@ const AboutUs = () => {
               </svg>
               Qué Hacemos
             </div>
-            <h3 className="services-section-title">
+            <h2 className="services-section-title">
               Soluciones integrales con calidad garantizada
-            </h3>
+            </h2>
             <p className="services-section-description">
               Brindamos soluciones integrales en los rubros eléctrico, edilicio
               y de climatización, garantizando calidad, seguridad y cumplimiento
@@ -354,7 +354,7 @@ const AboutUs = () => {
               </svg>
               Cobertura Nacional
             </div>
-            <h3 className="coverage-title">Presencia en todo el país</h3>
+            <h2 className="coverage-title">Presencia en todo el país</h2>
             <p className="coverage-description">
               Electropower ofrece sus servicios en todo el territorio argentino,
               garantizando la misma calidad y compromiso sin importar la
@@ -519,9 +519,9 @@ const AboutUs = () => {
               </svg>
               Alianzas Estratégicas
             </span>
-            <h3 className="partners-title">
+            <h2 className="partners-title">
               Confianza de empresas líderes del sector energético
-            </h3>
+            </h2>
             <p className="partners-description">
               Colaboramos con las principales distribuidoras eléctricas de
               Argentina y empresas del sector, garantizando calidad y
