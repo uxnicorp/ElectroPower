@@ -133,10 +133,12 @@ export default async function handler(req, res) {
     return res.status(413).json({ ok: false, error: 'La consulta es demasiado extensa.' });
   }
 
-  // Honeypot: si viene completo, es un bot. Respondemos OK para no darle pistas.
-  if (clean(body._gotcha, 200)) {
-    console.warn('contact: descartado por honeypot (len', clean(body._gotcha, 200).length + ')');
-    return res.status(200).json({ ok: true });
+  // Honeypot: si viene completo no descartamos la consulta, porque un gestor
+  // de contraseñas puede llenarlo. La enviamos marcada como posible spam.
+  const honeypotValue = clean(body._gotcha, 200);
+  const possibleSpam = honeypotValue.length > 0;
+  if (possibleSpam) {
+    console.warn('contact: honeypot completo, se envía marcado como posible spam (len', honeypotValue.length + ')');
   }
 
   if (isRateLimited(getIp(req))) {
@@ -179,7 +181,12 @@ export default async function handler(req, res) {
   const to = process.env.CONTACT_TO || DEFAULT_TO;
   const from = process.env.RESEND_FROM || DEFAULT_FROM;
   const rows = buildRows({ nombre, email, telefono, tipo, zona, trabajo, plazo, descripcion, origen });
-  const subject = `Consulta web: ${tipo || 'Proyecto'} en ${zona || 'zona a confirmar'} — ${nombre}`;
+  if (possibleSpam) {
+    rows.unshift(['Alerta', 'El campo trampa vino completo. Revisar posible spam.']);
+  }
+  const subject = `${possibleSpam ? '[posible spam] ' : ''}Consulta web: ${
+    tipo || 'Proyecto'
+  } en ${zona || 'zona a confirmar'} — ${nombre}`;
 
   try {
     const response = await fetch(RESEND_ENDPOINT, {
