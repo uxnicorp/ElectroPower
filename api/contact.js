@@ -16,7 +16,7 @@ const MAX_BODY_BYTES = 20000;
 // Rate limit básico en memoria. En serverless es best-effort: frena ráfagas
 // simples, no ataques distribuidos.
 const RATE_WINDOW_MS = 10 * 60 * 1000;
-const RATE_MAX = 8;
+const RATE_MAX = 20;
 const rateHits = new Map();
 
 const clean = (value, max) => String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
@@ -135,16 +135,12 @@ export default async function handler(req, res) {
 
   // Honeypot: si viene completo, es un bot. Respondemos OK para no darle pistas.
   if (clean(body._gotcha, 200)) {
-    return res.status(200).json({ ok: true });
-  }
-
-  // Envío demasiado rápido desde la carga del formulario: probable bot.
-  const startedAt = Number(body._ts);
-  if (Number.isFinite(startedAt) && startedAt > 0 && Date.now() - startedAt < 2500) {
+    console.warn('contact: descartado por honeypot (len', clean(body._gotcha, 200).length + ')');
     return res.status(200).json({ ok: true });
   }
 
   if (isRateLimited(getIp(req))) {
+    console.warn('contact: rate limit alcanzado');
     return res.status(429).json({
       ok: false,
       error: 'Recibimos varias consultas seguidas. Esperá unos minutos y volvé a intentar.',
@@ -210,6 +206,10 @@ export default async function handler(req, res) {
         error: 'Hubo un problema al enviar la consulta.',
       });
     }
+
+    // El id permite ubicar el envío en Resend > Emails y confirmar la cuenta.
+    const result = await response.json().catch(() => ({}));
+    console.log('contact: Resend aceptó', result.id || '(sin id)', '| from:', from, '| to:', to);
 
     return res.status(200).json({ ok: true });
   } catch (error) {

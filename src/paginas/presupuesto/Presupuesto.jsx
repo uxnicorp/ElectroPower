@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import './Presupuesto.css';
 import Navbar from '../../componentes/navbar/Navbar.jsx';
 import Footer from '../../componentes/footer/Footer.jsx';
@@ -27,7 +27,6 @@ const Presupuesto = () => {
   const [submitStatus, setSubmitStatus] = useState('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [honeypot, setHoneypot] = useState('');
-  const startedAt = useRef(Date.now());
 
   const zonas = ZONAS.map((z) => z.ciudad).filter(
     (c) => c !== 'Zona Norte' && c !== 'Escobar'
@@ -142,7 +141,6 @@ const Presupuesto = () => {
           descripcion: answers.descripcion,
           origen: 'Formulario de presupuesto',
           _gotcha: honeypot,
-          _ts: startedAt.current,
         }),
       });
       const data = await response.json().catch(() => ({}));
@@ -174,7 +172,6 @@ const Presupuesto = () => {
     setSubmitStatus('idle');
     setErrorMessage('');
     setHoneypot('');
-    startedAt.current = Date.now();
     setStep(0);
   };
 
@@ -382,6 +379,11 @@ const Presupuesto = () => {
                           type="text"
                           tabIndex={-1}
                           autoComplete="off"
+                          autoCapitalize="off"
+                          spellCheck={false}
+                          data-lpignore="true"
+                          data-1p-ignore="true"
+                          data-bwignore="true"
                           value={honeypot}
                           onChange={(e) => setHoneypot(e.target.value)}
                         />
