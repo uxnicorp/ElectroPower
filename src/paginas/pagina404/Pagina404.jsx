@@ -1,10 +1,12 @@
 import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { getWhatsAppURL } from "../../lib/analytics";
+import Navbar from "../../componentes/navbar/Navbar";
+import Footer from "../../componentes/footer/Footer";
+import WhatsAppButton from "../../componentes/whatsappbutton/WhatsAppButton";
 import "./Pagina404.css";
 
 const Pagina404 = () => {
-  const navigate = useNavigate();
-
   useEffect(() => {
     const prev = document.title;
     document.title = "404 | ElectroPower";
@@ -13,21 +15,20 @@ const Pagina404 = () => {
     };
   }, []);
 
-  const goHome = () => navigate("/");
-  const goServicios = () => navigate("/servicios");
-  const goWhatsApp = () =>
-    window.open("https://wa.me/5491163521258", "_blank", "noopener,noreferrer");
+  const whatsappURL = getWhatsAppURL(
+    'Hola! Necesito una urgencia eléctrica y llegué desde la página de error.'
+  );
 
   return (
-    <section className="notfound" aria-labelledby="nf-title">
-      {/* Fondo con patrón y viñeta */}
-      <div className="nf-bg" aria-hidden="true" />
+    <>
+      <Navbar />
+      <main>
+      <section className="notfound" aria-labelledby="nf-title">
+        {/* Fondo con patrón y viñeta */}
+        <div className="nf-bg" aria-hidden="true" />
 
-      {/* Marca arriba a la izquierda */}
-      <div className="nf-brand">ElectroPower</div>
-
-      {/* Icono rayito */}
-      <div className="nf-bolt" aria-hidden="true">
+        {/* Icono rayito */}
+        <div className="nf-bolt" aria-hidden="true">
         <svg
           width="40"
           height="40"
@@ -53,17 +54,28 @@ const Pagina404 = () => {
 
       {/* Botonera */}
       <div className="nf-actions">
-        <button className="nf-btn nf-btn--primary" onClick={goHome}>
+        <Link to="/" className="nf-btn nf-btn--primary">
           Volver al inicio
-        </button>
-        <button className="nf-btn nf-btn--ghost" onClick={goServicios}>
+        </Link>
+        <Link to="/servicios" className="nf-btn nf-btn--ghost">
           Servicios
-        </button>
-        <button className="nf-btn nf-btn--ghost" onClick={goWhatsApp}>
+        </Link>
+        <a
+          className="nf-btn nf-btn--ghost"
+          href={whatsappURL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           Urgencias 24h
-        </button>
-      </div>
-    </section>
+          <span className="sr-only"> (se abre en una pestaña nueva)</span>
+        </a>
+        </div>
+      </section>
+      </main>
+
+      <WhatsAppButton />
+      <Footer />
+    </>
   );
 };
 

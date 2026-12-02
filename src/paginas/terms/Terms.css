@@ -48,75 +48,6 @@
   50% { transform: translate(20px, 20px); }
 }
 
-/* Floating decorative dots */
-.terms-decorative-dots {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.terms-decorative-dots .dot {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  background: var(--celeste-base);
-  border-radius: 50%;
-  opacity: 0.3;
-  animation: floatDotsAnimation 6s ease-in-out infinite;
-}
-
-.terms-decorative-dots .dot-1 {
-  top: 15%;
-  left: 10%;
-  animation-delay: 0s;
-  animation-duration: 7s;
-}
-
-.terms-decorative-dots .dot-2 {
-  top: 45%;
-  left: 85%;
-  animation-delay: 1.5s;
-  animation-duration: 8s;
-}
-
-.terms-decorative-dots .dot-3 {
-  top: 70%;
-  left: 15%;
-  animation-delay: 3s;
-  animation-duration: 6s;
-}
-
-.terms-decorative-dots .dot-4 {
-  top: 25%;
-  right: 20%;
-  animation-delay: 2s;
-  background: var(--amarillo-energia);
-  animation-duration: 9s;
-}
-
-.terms-decorative-dots .dot-5 {
-  bottom: 20%;
-  right: 10%;
-  animation-delay: 4s;
-  background: var(--amarillo-energia);
-  animation-duration: 7s;
-}
-
-@keyframes floatDotsAnimation {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-    opacity: 0.3;
-  }
-  50% {
-    transform: translate(20px, -20px) scale(1.5);
-    opacity: 0.6;
-  }
-}
-
 /* Header Section */
 .terms-header {
   text-align: center;
@@ -372,7 +303,10 @@
   letter-spacing: 0.5px;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
   text-decoration: none;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
 }
 
 .btn-cta-primary {

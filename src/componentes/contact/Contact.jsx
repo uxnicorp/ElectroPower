@@ -1,129 +1,73 @@
-import { useState, useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect, useRef } from 'react';
 import './Contact.css';
+import { CONFIG } from '../../config';
+import { trackEvent, getWhatsAppURL } from '../../lib/analytics';
+import { Link } from 'react-router-dom';
+import { FaWhatsapp, FaClipboardList } from 'react-icons/fa';
 
-gsap.registerPlugin(ScrollTrigger);
+const isPrerendered =
+  typeof document !== 'undefined' &&
+  document.getElementById('root')?.childElementCount > 0;
 
 const Contact = () => {
   const sectionRef = useRef(null);
-  const formRef = useRef(null);
+  const ctaRef = useRef(null);
   const infoRef = useRef(null);
 
-  const [formData, setFormData] = useState({
-    name: '',
-    company: '',
-    phone: '',
-    email: '',
-    message: ''
-  });
-
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(formRef.current, {
-        x: -50,
-        opacity: 0,
-        duration: 0.8,
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-        }
-      });
+    if (isPrerendered) return;
 
-      gsap.from(infoRef.current, {
-        x: 50,
-        opacity: 0,
-        duration: 0.8,
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-        }
-      });
-    }, sectionRef);
+    let ctx;
+    let cancelled = false;
 
-    return () => ctx.revert();
+    Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(
+      ([{ gsap }, { ScrollTrigger }]) => {
+        if (cancelled) return;
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        ctx = gsap.context(() => {
+          gsap.from(ctaRef.current, {
+            x: -50,
+            opacity: 0,
+            duration: 0.8,
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 75%',
+            }
+          });
+
+          gsap.from(infoRef.current, {
+            x: 50,
+            opacity: 0,
+            duration: 0.8,
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 75%',
+            }
+          });
+        }, sectionRef);
+      }
+    );
+
+    return () => {
+      cancelled = true;
+      ctx?.revert();
+    };
   }, []);
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+  const handleWhatsAppClick = () => {
+    trackEvent('whatsapp_click', { source: 'seccion_contacto' });
   };
 
-  const handleWhatsAppSubmit = (e) => {
-    e.preventDefault();
-    
-    if (!formData.name || !formData.phone || !formData.email || !formData.message) {
-      alert('Por favor, completá todos los campos obligatorios.');
-      return;
-    }
-    
-    const whatsappNumber = "5491163521258";
-    let message = `Hola! Me comunico desde el sitio web de ElectroPower.\n\n`;
-    message += `📋 *Mis datos son:*\n`;
-    message += `• Nombre: ${formData.name}\n`;
-    
-    if (formData.company) {
-      message += `• Empresa: ${formData.company}\n`;
-    }
-    
-    message += `• Teléfono: ${formData.phone}\n`;
-    message += `• Email: ${formData.email}\n\n`;
-    message += `💬 *Mi consulta es:*\n${formData.message}`;
+  const emailHref = `mailto:${CONFIG.CONTACT_EMAIL}?subject=${encodeURIComponent(
+    'Consulta desde el sitio web de ElectroPower'
+  )}&body=${encodeURIComponent(
+    'Hola! Quisiera hacer una consulta sobre un trabajo eléctrico.\n\nZona:\nTipo de proyecto:\nDetalle:\n\nMi nombre:\nMi teléfono:'
+  )}`;
 
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
-
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-
-    setFormData({
-      name: '',
-      company: '',
-      phone: '',
-      email: '',
-      message: ''
-    });
-  };
-
-  const handleEmailSubmit = (e) => {
-    e.preventDefault();
-
-    if (!formData.name || !formData.phone || !formData.email || !formData.message) {
-      alert('Por favor, completá todos los campos obligatorios.');
-      return;
-    }
-
-    const emailTo = "electropowerconstrucciones@gmail.com";
-    const subject = `Consulta de ${formData.name}${formData.company ? ' - ' + formData.company : ''}`;
-    
-    let body = `Hola! Me comunico desde el sitio web de ElectroPower.\n\n`;
-    body += `MIS DATOS:\n`;
-    body += `Nombre: ${formData.name}\n`;
-    
-    if (formData.company) {
-      body += `Empresa: ${formData.company}\n`;
-    }
-    
-    body += `Teléfono: ${formData.phone}\n`;
-    body += `Email: ${formData.email}\n\n`;
-    body += `MI CONSULTA:\n${formData.message}\n\n`;
-    body += `Quedo a la espera de su respuesta.\n\nSaludos cordiales.`;
-    
-
-    const mailtoUrl = `mailto:${emailTo}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    
-
-    window.location.href = mailtoUrl;
-    
-
-    setFormData({
-      name: '',
-      company: '',
-      phone: '',
-      email: '',
-      message: ''
-    });
+  const handleEmailClick = () => {
+    trackEvent('email_click', { source: 'seccion_contacto' });
   };
 
   return (
@@ -149,96 +93,30 @@ const Contact = () => {
 
           <p className="contact-subtitle">
             ¿Tenés un proyecto en mente o necesitás asistencia eléctrica? <br />
-            Dejanos tus datos y te contactamos en menos de 24 hs.
+            Solicitá tu presupuesto sin cargo y te contactamos en menos de 24 hs.
           </p>
         </div>
 
         <div className="contact-content">
-          <div className="contact-form-wrapper" ref={formRef}>
-            <form className="contact-form">
-              <div className="form-group">
-                <label htmlFor="name">Nombre *</label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  placeholder="Tu nombre completo"
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="company">Empresa (opcional)</label>
-                <input
-                  type="text"
-                  id="company"
-                  name="company"
-                  value={formData.company}
-                  onChange={handleChange}
-                  placeholder="Nombre de tu empresa"
-                />
-              </div>
-
-              <div className="form-row">
-                <div className="form-group">
-                  <label htmlFor="phone">Teléfono *</label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    required
-                    placeholder="+54 9 11 XXXX-XXXX"
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="email">Email *</label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    placeholder="tu@email.com"
-                  />
-                </div>
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="message">Consulta o tipo de servicio *</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows="5"
-                  placeholder="Contanos sobre tu proyecto o necesidad..."
-                ></textarea>
-              </div>
-
-              <div className="form-buttons">
-                <button
-                  type="button"
-                  className="btn btn-whatsapp"
-                  onClick={handleWhatsAppSubmit}
-                >
-                  💬 Enviar por WhatsApp
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-email"
-                  onClick={handleEmailSubmit}
-                >
-                  ✉️ Enviar por Email
-                </button>
-              </div>
-            </form>
+          <div className="contact-cta" ref={ctaRef}>
+            <h3>Solicitá tu presupuesto sin cargo</h3>
+            <p>
+              Contanos qué necesitás, en qué zona estás y cuándo lo querés. Te
+              respondemos con el alcance y el costo de tu proyecto, sin cargo.
+            </p>
+            <Link to="/presupuesto" className="contact-cta-btn" onClick={() => trackEvent('presupuesto_click', { source: 'seccion_contacto' })}>
+              <FaClipboardList /> Solicitar presupuesto
+            </Link>
+            <a
+              href={getWhatsAppURL('Hola! Me gustaría solicitar información sobre los servicios de ElectroPower.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-cta-whatsapp"
+              onClick={handleWhatsAppClick}
+            >
+              <FaWhatsapp /> Consultar por WhatsApp
+              <span className="sr-only"> (se abre en una pestaña nueva)</span>
+            </a>
           </div>
 
           <div className="contact-info" ref={infoRef}>
@@ -276,7 +154,15 @@ const Contact = () => {
                 </div>
                 <div className="info-details">
                   <h4>Email</h4>
-                  <p>electropowerconstrucciones@gmail.com</p>
+                  <p>
+                    <a
+                      className="info-email-link"
+                      href={emailHref}
+                      onClick={handleEmailClick}
+                    >
+                      {CONFIG.CONTACT_EMAIL}
+                    </a>
+                  </p>
                 </div>
               </div>
 
@@ -321,20 +207,6 @@ const Contact = () => {
                   </p>
                 </div>
               </div>
-            </div>
-
-            <div className="cta-box">
-              <svg
-                className="cta-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-              </svg>
-              <h3>Llevá tu energía al siguiente nivel</h3>
-              <p>Soluciones profesionales para cada proyecto</p>
             </div>
           </div>
         </div>

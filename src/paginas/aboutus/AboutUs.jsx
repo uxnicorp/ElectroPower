@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import "./AboutUs.css";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { FaWhatsapp, FaClipboardList, FaArrowRight } from "react-icons/fa";
+import { getWhatsAppURL } from "../../lib/analytics";
 import Navbar from "../../componentes/navbar/Navbar";
 import Footer from "../../componentes/footer/Footer";
 import WhatsAppButton from "../../componentes/whatsappbutton/WhatsAppButton";
@@ -27,7 +29,9 @@ import logoDilegno from '../../assets/logodilegno.webp';
 const AboutUs = () => {
   const [imageActive, setImageActive] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const navigate = useNavigate();
+  const whatsappURL = getWhatsAppURL(
+    "Hola! Me gustaría solicitar información sobre ElectroPower."
+  );
 
   const images = [imagenNosotros2, imagenNosotros1];
 
@@ -55,50 +59,9 @@ const AboutUs = () => {
     setImageActive(!imageActive);
   };
 
-  const goToContact = () => {
-    navigate("/#contact");
-  };
-
-  const openWhatsApp = () => {
-    const phone = "5491163521258";
-    const msg = encodeURIComponent(
-      "Hola! Me gustaría solicitar información sobre ElectroPower."
-    );
-    const url = `https://wa.me/${phone}?text=${msg}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-  };
-
-  const consultarWhatsApp = (serviceTitle) => {
-    const phone = "5491163521258";
-    const msg = encodeURIComponent(
-      `Hola! Quisiera saber más información sobre ${serviceTitle}.`
-    );
-    const url = `https://wa.me/${phone}?text=${msg}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-  };
-
-  const consultarEmail = (serviceTitle) => {
-    const email = "electropowerconstrucciones@gmail.com";
-    const subject = encodeURIComponent(`Consulta sobre ${serviceTitle}`);
-    const body = encodeURIComponent(
-      `Hola! Quisiera saber más información sobre ${serviceTitle}.\n\nQuedo atento a su respuesta.\n\nSaludos.`
-    );
-    const url = `mailto:${email}?subject=${subject}&body=${body}`;
-    window.location.href = url;
-  };
-
   return (
     <section className="aboutus" id="aboutus">
       <div className="aboutus-container">
-        {/* Floating decorative dots */}
-        <div className="aboutus-decorative-dots">
-          <span className="dot dot-1"></span>
-          <span className="dot dot-2"></span>
-          <span className="dot dot-3"></span>
-          <span className="dot dot-4"></span>
-          <span className="dot dot-5"></span>
-        </div>
-
         <div className="aboutus-header">
           <span className="aboutus-badge">Nuestra Historia</span>
         </div>
@@ -128,7 +91,7 @@ const AboutUs = () => {
               <p className="aboutus-text">
                 <strong>Electropower</strong> fue fundada por{" "}
                 <strong>Ángel Saldaño</strong>, profesional con amplia
-                experiencia en empresas de primer nivel como Farmaco Argentina,
+                experiencia en empresas como Farmaco Argentina,
                 Laboratorios Roche, Roemmers y Procter & Gamble. Durante más de
                 trece años formó parte de <strong>Edenor</strong>,
                 desempeñándose en áreas clave como calidad de producto,
@@ -188,11 +151,11 @@ const AboutUs = () => {
               Qué Hacemos
             </div>
             <h2 className="services-section-title">
-              Soluciones integrales con calidad garantizada
+              Soluciones integrales para cada instalación
             </h2>
             <p className="services-section-description">
               Brindamos soluciones integrales en los rubros eléctrico, edilicio
-              y de climatización, garantizando calidad, seguridad y cumplimiento
+              y de climatización, con calidad, seguridad y cumplimiento
               normativo.
             </p>
           </div>
@@ -215,20 +178,6 @@ const AboutUs = () => {
                 <li>Transformadores de rebaje</li>
                 <li>Líneas subterráneas</li>
               </ul>
-              <div className="service-card-actions">
-                <button
-                  className="btn-service-whatsapp"
-                  onClick={() => consultarWhatsApp("Media Tensión")}
-                >
-                  💬 Consultar por WhatsApp
-                </button>
-                <button
-                  className="btn-service-email"
-                  onClick={() => consultarEmail("Media Tensión")}
-                >
-                  ✉️ Consultar por Mail
-                </button>
-              </div>
             </div>
 
             <div className="service-highlight-card">
@@ -249,22 +198,6 @@ const AboutUs = () => {
                 <li>Pilares para medidores</li>
                 <li>Tableros eléctricos</li>
               </ul>
-              <div className="service-card-actions">
-                <button
-                  className="btn-service-whatsapp"
-                  onClick={() =>
-                    consultarWhatsApp("Iluminación & Instalaciones")
-                  }
-                >
-                  💬 Consultar por WhatsApp
-                </button>
-                <button
-                  className="btn-service-email"
-                  onClick={() => consultarEmail("Iluminación & Instalaciones")}
-                >
-                  ✉️ Consultar por Mail
-                </button>
-              </div>
             </div>
 
             <div className="service-highlight-card">
@@ -278,28 +211,12 @@ const AboutUs = () => {
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 </svg>
               </div>
-              <h4>Certificaciones & Seguridad</h4>
+              <h4>Mediciones & Seguridad</h4>
               <ul>
                 <li>Medición puesta a tierra</li>
-                <li>Certificaciones DCI</li>
+                <li>Protocolos de medición</li>
                 <li>Urgencias 24 hs</li>
               </ul>
-              <div className="service-card-actions">
-                <button
-                  className="btn-service-whatsapp"
-                  onClick={() =>
-                    consultarWhatsApp("Certificaciones & Seguridad")
-                  }
-                >
-                  💬 Consultar por WhatsApp
-                </button>
-                <button
-                  className="btn-service-email"
-                  onClick={() => consultarEmail("Certificaciones & Seguridad")}
-                >
-                  ✉️ Consultar por Mail
-                </button>
-              </div>
             </div>
 
             <div className="service-highlight-card">
@@ -319,23 +236,13 @@ const AboutUs = () => {
                 <li>Obras civiles y comerciales</li>
                 <li>Plomería, gas y albañilería</li>
               </ul>
-              <div className="service-card-actions">
-                <button
-                  className="btn-service-whatsapp"
-                  onClick={() =>
-                    consultarWhatsApp("Climatización & Construcción")
-                  }
-                >
-                  💬 Consultar por WhatsApp
-                </button>
-                <button
-                  className="btn-service-email"
-                  onClick={() => consultarEmail("Climatización & Construcción")}
-                >
-                  ✉️ Consultar por Mail
-                </button>
-              </div>
             </div>
+          </div>
+
+          <div className="services-all-wrapper">
+            <Link to="/servicios" className="services-all-link">
+              Ver todos nuestros servicios <FaArrowRight aria-hidden="true" />
+            </Link>
           </div>
         </div>
 
@@ -352,13 +259,14 @@ const AboutUs = () => {
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
-              Cobertura Nacional
+              Cobertura en zona norte y provincias cercanas
             </div>
-            <h2 className="coverage-title">Presencia en todo el país</h2>
+            <h2 className="coverage-title">De zona norte a las provincias cercanas</h2>
             <p className="coverage-description">
-              Electropower ofrece sus servicios en todo el territorio argentino,
-              garantizando la misma calidad y compromiso sin importar la
-              ubicación del cliente.
+              Con base en Matheu (Escobar) atendemos urgencias y obras en toda la
+              zona norte de Buenos Aires y CABA. Para proyectos industriales,
+              realizamos obras con desplazamiento programado a las provincias
+              cercanas, con el mismo estándar técnico y documentación.
             </p>
             <div className="clients-logos-grid">
               <div className="client-logo-card">
@@ -446,8 +354,8 @@ const AboutUs = () => {
                 <polyline points="12 6 12 12 16 14" />
               </svg>
             </div>
-            <div className="stat-number">6+</div>
-            <div className="stat-label">Años de trayectoria</div>
+            <div className="stat-number stat-number--text">Desde 2019</div>
+            <div className="stat-label">Trayectoria</div>
           </div>
           <div className="stat-card">
             <div className="stat-icon-wrapper">
@@ -463,8 +371,8 @@ const AboutUs = () => {
                 <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
               </svg>
             </div>
-            <div className="stat-number">250+</div>
-            <div className="stat-label">Proyectos completados</div>
+            <div className="stat-number stat-number--text">Zona Norte + CABA</div>
+            <div className="stat-label">Cobertura habitual</div>
           </div>
           <div className="stat-card">
             <div className="stat-icon-wrapper">
@@ -482,8 +390,8 @@ const AboutUs = () => {
                 <path d="M16 3.13a4 4 0 010 7.75" />
               </svg>
             </div>
-            <div className="stat-number">50+</div>
-            <div className="stat-label">Clientes industriales</div>
+            <div className="stat-number">24 hs</div>
+            <div className="stat-label">Urgencias</div>
           </div>
           <div className="stat-card">
             <div className="stat-icon-wrapper">
@@ -498,8 +406,85 @@ const AboutUs = () => {
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               </svg>
             </div>
-            <div className="stat-number">100%</div>
-            <div className="stat-label">Compromiso con la seguridad</div>
+            <div className="stat-number stat-number--text">Baja, media y alta</div>
+            <div className="stat-label">Tensiones que trabajamos</div>
+          </div>
+        </div>
+
+        {/* Equipo Section */}
+        <div className="aboutus-equipo">
+          <div className="equipo-header">
+            <span className="equipo-badge">
+              <svg
+                className="badge-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 00-3-3.87" />
+                <path d="M16 3.13a4 4 0 010 7.75" />
+              </svg>
+              Nuestro Equipo
+            </span>
+            <h2 className="equipo-title">
+              Personas con trayectoria detrás de cada conexión
+            </h2>
+            <p className="equipo-description">
+              Un equipo técnico que viene de grandes empresas y que aplica ese
+              estándar en cada obra, grande o chica.
+            </p>
+          </div>
+
+          <div className="equipo-grid">
+            <div className="equipo-card">
+              <div className="equipo-avatar">
+                <span className="equipo-avatar-iniciales">AS</span>
+              </div>
+              <div className="equipo-info">
+                <h3>Ángel Saldaño</h3>
+                <span className="equipo-rol">Fundador y Director Técnico</span>
+                <p>
+                  Más de 13 años en Edenor, en áreas de calidad de producto,
+                  reclamos, media tensión y reparaciones. Antes, parte de
+                  equipos técnicos en Farmaco Argentina, Laboratorios Roche,
+                  Roemmers y Procter &amp; Gamble. Hoy lidera cada proyecto de
+                  ElectroPower con el mismo rigor.
+                </p>
+              </div>
+            </div>
+
+            <div className="equipo-card">
+              <div className="equipo-avatar">
+                <span className="equipo-avatar-iniciales">EP</span>
+              </div>
+              <div className="equipo-info">
+                <h3>Equipo técnico</h3>
+                <span className="equipo-rol">Instaladores eléctricos</span>
+                <p>
+                  Técnicos y oficiales electricistas con formación en baja y
+                  media tensión, herramientas de medición propias y criterio de
+                  trabajo en planta industrial y en obra nueva.
+                </p>
+              </div>
+            </div>
+
+            <div className="equipo-card">
+              <div className="equipo-avatar">
+                <span className="equipo-avatar-iniciales">EP</span>
+              </div>
+              <div className="equipo-info">
+                <h3>Oficina y atención comercial</h3>
+                <span className="equipo-rol">Coordinación de obra</span>
+                <p>
+                  Armamos presupuestos, conseguimos materiales y llevamos el
+                  cronograma para que la obra se cumpla en tiempo y con la
+                  documentación completa.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -520,12 +505,11 @@ const AboutUs = () => {
               Alianzas Estratégicas
             </span>
             <h2 className="partners-title">
-              Confianza de empresas líderes del sector energético
+              Alianzas y empresas con las que trabajamos
             </h2>
             <p className="partners-description">
-              Colaboramos con las principales distribuidoras eléctricas de
-              Argentina y empresas del sector, garantizando calidad y
-              cumplimiento en cada proyecto.
+              Trabajamos junto a distribuidoras eléctricas y empresas del
+              sector, con calidad y cumplimiento en cada proyecto.
             </p>
             <p className="partners-description">
               Habilitación para adquirir medidor de luz con las Compañías
@@ -558,7 +542,7 @@ const AboutUs = () => {
                 <p className="partner-card-description">
                   Empresa Distribuidora y Comercializadora Norte
                 </p>
-                <div className="partner-card-tag">Partner Oficial</div>
+                <div className="partner-card-tag">Habilitación de medidores</div>
               </div>
             </div>
 
@@ -576,7 +560,7 @@ const AboutUs = () => {
                 <p className="partner-card-description">
                   Empresa Distribuidora Sur
                 </p>
-                <div className="partner-card-tag">Partner Oficial</div>
+                <div className="partner-card-tag">Habilitación de medidores</div>
               </div>
             </div>
 
@@ -608,7 +592,7 @@ const AboutUs = () => {
                   Fabricación de Grupos Electrógenos y Servicios Industriales
                 </p>
                 <div className="partner-card-tag partner-card-tag-yellow">
-                  Partner Oficial
+                  Alianza comercial
                 </div>
               </div>
             </div>
@@ -625,12 +609,18 @@ const AboutUs = () => {
               ayudamos a encontrar la mejor solución para tus necesidades.
             </p>
             <div className="cta-buttons">
-              <button className="btn-cta-primary" onClick={goToContact}>
-                📞 Solicitar Cotización
-              </button>
-              <button className="btn-cta-secondary" onClick={openWhatsApp}>
-                💬 Consultar por WhatsApp
-              </button>
+              <Link to="/presupuesto" className="btn-cta-primary">
+                <FaClipboardList /> Solicitar presupuesto
+              </Link>
+              <a
+                className="btn-cta-secondary"
+                href={whatsappURL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FaWhatsapp /> Consultar por WhatsApp
+                <span className="sr-only"> (se abre en una pestaña nueva)</span>
+              </a>
             </div>
           </div>
         </div>
@@ -643,7 +633,9 @@ const AboutUsPage = () => {
   return (
     <div className="app">
       <Navbar />
-      <AboutUs />
+      <main>
+        <AboutUs />
+      </main>
       <Footer />
       <WhatsAppButton />
     </div>

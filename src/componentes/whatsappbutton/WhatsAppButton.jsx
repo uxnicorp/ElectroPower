@@ -1,10 +1,13 @@
 import './WhatsAppButton.css';
+import { trackEvent, getWhatsAppURL } from '../../lib/analytics';
 
 const WhatsAppButton = () => {
-  // Número de WhatsApp para Argentina
-  const phoneNumber = '5491163521258'; // 54 (Argentina) + 9 + 11 (Buenos Aires) + número
   const message = 'Hola! Me gustaría solicitar información sobre los servicios de ElectroPower.';
-  const whatsappURL = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
+  const whatsappURL = getWhatsAppURL(message);
+
+  const handleClick = () => {
+    trackEvent('whatsapp_click', { source: 'flotante' });
+  };
 
   return (
     <a 
@@ -12,7 +15,8 @@ const WhatsAppButton = () => {
       target="_blank"
       rel="noopener noreferrer"
       className="whatsapp-button" 
-      aria-label="Contactar por WhatsApp"
+      aria-label="Consultar por WhatsApp (se abre en una pestaña nueva)"
+      onClick={handleClick}
     >
       <svg 
         className="whatsapp-icon" 

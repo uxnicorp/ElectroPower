@@ -2,6 +2,7 @@ import "./Terms.css";
 import Navbar from "../../componentes/navbar/Navbar";
 import Footer from "../../componentes/footer/Footer";
 import WhatsAppButton from "../../componentes/whatsappbutton/WhatsAppButton";
+import { FaEnvelope, FaWhatsapp } from "react-icons/fa";
 
 const Terms = () => {
   return (
@@ -69,9 +70,9 @@ const Terms = () => {
           <div className="content-card">
             <h3>4. Garantías y Responsabilidades</h3>
             <p>
-              Todos nuestros trabajos incluyen garantía según el tipo de servicio contratado. 
-              La garantía cubre defectos de mano de obra y materiales por el período especificado 
-              en el contrato o presupuesto aceptado.
+              Las condiciones de garantía se acuerdan por escrito en cada
+              presupuesto y quedan especificadas en el contrato o presupuesto
+              aceptado, según el tipo de servicio contratado.
             </p>
             <p>
               ElectroPower se compromete a realizar todos los trabajos siguiendo las normativas 
@@ -262,7 +263,7 @@ const Terms = () => {
                 href="mailto:electropowerconstrucciones@gmail.com?subject=Consulta%20sobre%20T%C3%A9rminos%20de%20Servicio%20y%20Pol%C3%ADtica%20de%20Privacidad&body=Estimados%2C%0A%0AMe%20pongo%20en%20contacto%20para%20realizar%20una%20consulta%20sobre%20los%20T%C3%A9rminos%20de%20Servicio%20y%20Pol%C3%ADtica%20de%20Privacidad%20de%20ElectroPower.%0A%0AMi%20consulta%20es%20la%20siguiente%3A%0A%0A%5BEscriba%20aqu%C3%AD%20su%20consulta%5D%0A%0AQuedo%20a%20la%20espera%20de%20su%20respuesta.%0A%0ASaludos%20cordiales."
                 className="btn-cta-primary"
               >
-                ✉️ Enviar Email
+                <FaEnvelope /> Enviar Email
               </a>
               <a 
                 href="https://wa.me/5491163521258?text=Estimados%2C%20me%20gustar%C3%ADa%20realizar%20una%20consulta%20sobre%20los%20T%C3%A9rminos%20de%20Servicio%20y%20Pol%C3%ADtica%20de%20Privacidad%20de%20ElectroPower." 
@@ -270,7 +271,8 @@ const Terms = () => {
                 rel="noopener noreferrer"
                 className="btn-cta-secondary"
               >
-                💬 WhatsApp
+                <FaWhatsapp /> Consultar por WhatsApp
+                <span className="sr-only"> (se abre en una pestaña nueva)</span>
               </a>
             </div>
           </div>
@@ -284,7 +286,9 @@ const TermsPage = () => {
   return (
     <div className="app">
       <Navbar />
-      <Terms />
+      <main>
+        <Terms />
+      </main>
       <Footer />
       <WhatsAppButton />
     </div>

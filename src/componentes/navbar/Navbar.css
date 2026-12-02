@@ -70,6 +70,15 @@
   color: var(--negro-tecnico);
 }
 
+/* Visibilidad desktop / móvil */
+.desktop-only {
+  display: block;
+}
+
+.mobile-only {
+  display: none;
+}
+
 /* Menú de navegación */
 .navbar-menu {
   display: flex;
@@ -84,6 +93,10 @@
   display: none;
 }
 
+.mobile-menu-label {
+  display: none;
+}
+
 .navbar-menu li :is(button, a) {
   font-family: var(--font-body);
   background: none;
@@ -92,29 +105,13 @@
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  padding: 0.5rem 0.75rem 0.5rem 2rem;
+  padding: 0.5rem 0.9rem;
   border-radius: var(--border-radius-md);
   transition: all var(--transition-fast);
   position: relative;
   display: inline-block;
   text-decoration: none;
   text-align: left;
-}
-
-.navbar-menu li :is(button, a)::before {
-  content: '';
-  position: absolute;
-  left: 0.5rem;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 16px;
-  height: 16px;
-  background-image: url('../../assets/rayito.png');
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  opacity: 0;
-  transition: opacity var(--transition-normal);
 }
 
 .navbar-scrolled .navbar-menu li :is(button, a) {
@@ -139,10 +136,6 @@
   background: rgba(255, 255, 255, 0.15);
 }
 
-.navbar-menu li :is(button, a):not(.btn-contact):hover::before {
-  opacity: 1;
-}
-
 .navbar-scrolled .navbar-menu li :is(button, a):not(.btn-contact):hover {
   color: var(--celeste-base);
   background: rgba(98, 195, 248, 0.1);
@@ -152,19 +145,101 @@
   width: 70%;
 }
 
+/* Dropdown de secciones */
+.nav-dropdown {
+  position: relative;
+}
+
+.navbar-menu li .nav-dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.nav-dropdown-chevron {
+  font-size: 0.7rem;
+  transition: transform var(--transition-fast);
+}
+
+.nav-dropdown-chevron.open {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  background: #fff;
+  border-radius: var(--border-radius-md);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  min-width: 250px;
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-fast), visibility var(--transition-fast), transform var(--transition-fast);
+  z-index: 100;
+}
+
+.nav-dropdown-menu.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.nav-dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  clip-path: polygon(0 100%, 100% 100%, 50% 0);
+}
+
+.nav-dropdown-menu li a {
+  display: block;
+  width: 100%;
+  color: var(--text-secondary) !important;
+  padding: 0.6rem 1rem;
+  border-radius: var(--border-radius-sm);
+  white-space: nowrap;
+}
+
+.nav-dropdown-menu li a::after {
+  display: none;
+}
+
+.nav-dropdown-menu li a:hover {
+  color: var(--celeste-base) !important;
+  background: rgba(98, 195, 248, 0.12);
+}
+
 /* Botón de contacto destacado */
 .navbar-menu .btn-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
   background: var(--gradient-accent);
   color: var(--negro-tecnico);
-  padding: 0.5rem 1.2rem;
-  margin-left: 0.5rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.65rem 1.5rem;
+  margin-left: 0.75rem;
   border-radius: var(--border-radius-full);
-  box-shadow: var(--shadow-button);
+  box-shadow: 0 4px 16px rgba(255, 212, 59, 0.4);
+  white-space: nowrap;
   transition: transform var(--transition-normal), box-shadow var(--transition-normal);
 }
 
-.navbar-menu .btn-contact::before {
-  display: none;
+.navbar-menu .btn-contact svg {
+  font-size: 1.05rem;
 }
 
 .navbar-menu .btn-contact::after {
@@ -173,7 +248,7 @@
 
 .navbar-menu li .btn-contact:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(255, 212, 59, 0.5);
+  box-shadow: 0 6px 20px rgba(255, 212, 59, 0.55);
 }
 
 /* Botón de menú móvil */
@@ -304,6 +379,14 @@
     color: var(--text-white) !important;
   }
 
+  .desktop-only {
+    display: none !important;
+  }
+
+  .mobile-only {
+    display: block;
+  }
+
   .navbar-menu {
     position: fixed;
     top: 0;
@@ -343,6 +426,18 @@
     border-bottom: 2px solid rgba(255, 212, 59, 0.3);
   }
 
+  .mobile-menu-label {
+    display: block;
+    width: 100%;
+    padding: 1rem 0.5rem 0.35rem;
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.45);
+  }
+
   .mobile-menu-logo {
     height: 50px;
     width: auto;
@@ -380,13 +475,6 @@
     transition: all var(--transition-normal);
   }
 
-  .navbar-menu li :is(button, a)::before {
-    content: '⚡';
-    margin-right: 0.75rem;
-    opacity: 0;
-    transition: all var(--transition-normal);
-  }
-
   .navbar-menu li :is(button, a)::after {
     display: none;
   }
@@ -399,10 +487,6 @@
     box-shadow: 0 4px 15px rgba(255, 212, 59, 0.2);
   }
 
-  .navbar-menu li :is(button, a):not(.btn-contact):hover::before {
-    opacity: 1;
-  }
-
   .navbar-menu .btn-contact {
     margin: 1.5rem 0 0 0;
     padding: 1.25rem 1.5rem;
@@ -411,11 +495,6 @@
     color: var(--negro-tecnico);
     border: 2px solid var(--amarillo-energia);
     font-weight: 700;
-  }
-
-  .navbar-menu .btn-contact::before {
-    content: '';
-    margin: 0;
   }
 
   .navbar-menu .btn-contact:hover {
@@ -478,15 +557,3 @@
     padding: 0.9rem 1rem;
   }
 }
-
-@media (max-width: 992px) {
-  .navbar-menu li :is(button, a) {
-    padding-left: 36px;       
-    background-position: 12px center !important;
-    background-repeat: no-repeat;
-    background-size: 18px 18px;
-    line-height: 1.3;
-  }
-}
-
-

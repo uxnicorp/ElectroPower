@@ -129,6 +129,10 @@
 
 /* Botones */
 .nf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   cursor: pointer;
   border: 1.5px solid var(--nf-accent);
   background: transparent;

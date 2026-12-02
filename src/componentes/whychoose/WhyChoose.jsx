@@ -12,7 +12,7 @@ const WhyChoose = () => {
         </svg>
       ),
       title: 'Experiencia comprobada',
-      description: 'Más de 6 años brindando soluciones eléctricas en todo Buenos Aires, trabajando junto a empresas de referencia como Edenor S.A. y Edesur S.A.'
+      description: 'Con más de 6 años brindando soluciones eléctricas en Buenos Aires, con experiencia previa en distribución eléctrica y en empresas farmacéuticas y de consumo masivo.'
     },
     {
       id: 2,
@@ -32,8 +32,8 @@ const WhyChoose = () => {
           <path d="M9 12L11 14L15 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       ),
-      title: 'Calidad y seguridad garantizadas',
-      description: 'Cumplimos con todas las normas eléctricas vigentes y utilizamos materiales certificados. La seguridad del cliente y del equipo es nuestra prioridad.'
+      title: 'Calidad y seguridad en cada trabajo',
+      description: 'Trabajamos bajo la reglamentación vigente y con materiales de primeras marcas. La seguridad del cliente y del equipo es nuestra prioridad.'
     },
     {
       id: 4,
@@ -66,8 +66,8 @@ const WhyChoose = () => {
           <path d="M21 12V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       ),
-      title: 'Proyectos certificados',
-      description: 'Entregamos documentación técnica completa y certificaciones oficiales en cada trabajo. Cumplimiento normativo garantizado para tu tranquilidad.'
+      title: 'Documentación de cierre',
+      description: 'Entregamos planos, protocolos de medición e informe técnico de cada trabajo, listos para auditorías, seguros y habilitaciones.'
     }
   ];
 

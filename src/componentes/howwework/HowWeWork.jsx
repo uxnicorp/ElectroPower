@@ -39,7 +39,7 @@ const HowWeWork = () => {
       number: '3',
       title: 'Ejecución y control de calidad',
       description: 'Nuestro equipo técnico realiza la instalación o mantenimiento con los más altos estándares de seguridad.',
-      badge: 'Certificado',
+      badge: 'Control de calidad',
       icon: (
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M14.7 6.3C15.6 5.4 16.9 5 18.2 5C19.5 5 20.8 5.4 21.7 6.3C22.6 7.2 23 8.5 23 9.8C23 11.1 22.6 12.4 21.7 13.3L12 23L2.3 13.3C1.4 12.4 1 11.1 1 9.8C1 8.5 1.4 7.2 2.3 6.3C3.2 5.4 4.5 5 5.8 5C7.1 5 8.4 5.4 9.3 6.3L12 9L14.7 6.3Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -49,9 +49,9 @@ const HowWeWork = () => {
     },
     {
       number: '4',
-      title: 'Verificación y garantía',
-      description: 'Probamos cada conexión, certificamos el correcto funcionamiento y entregamos garantía sobre el trabajo realizado.',
-      badge: 'Garantía Incluida',
+      title: 'Verificación y entrega',
+      description: 'Probamos cada conexión, verificamos el correcto funcionamiento y entregamos la documentación de cierre.',
+      badge: 'Documentación final',
       icon: (
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -176,13 +176,17 @@ const HowWeWork = () => {
                 src={electricistaWork}
                 alt="Electricista profesional trabajando"
                 className="work-image"
+                width={960}
+                height={1280}
+                loading="lazy"
+                decoding="async"
               />
               <div className="image-overlay">
                 <div className="overlay-content">
-                  <h3 className="overlay-title">Profesionales Certificados</h3>
+                  <h3 className="overlay-title">Equipo con experiencia</h3>
                   <p className="overlay-text">
-                    Más de 6 años de experiencia garantizan resultados de
-                    calidad
+                    Más de 6 años trabajando con criterio técnico
+                    y calidad
                   </p>
                 </div>
               </div>
@@ -204,7 +208,7 @@ const HowWeWork = () => {
                     />
                   </svg>
                 </div>
-                <span className="quality-text">Profesionales Certificados</span>
+                <span className="quality-text">Equipo con experiencia</span>
               </div>
               <div className="quality-item">
                 <div className="quality-icon">
@@ -222,7 +226,7 @@ const HowWeWork = () => {
                     />
                   </svg>
                 </div>
-                <span className="quality-text">Seguridad Garantizada</span>
+                <span className="quality-text">Trabajo bajo norma</span>
               </div>
               <div className="quality-item">
                 <div className="quality-icon">
@@ -241,7 +245,7 @@ const HowWeWork = () => {
                   </svg>
                 </div>
                 <span className="quality-text">
-                  Equipos de Última Generación
+                  Instrumentos de medición
                 </span>
               </div>
             </div>

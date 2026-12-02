@@ -1,13 +1,23 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
+import { SERVICIOS } from './src/data/servicios.js';
+import { ZONAS } from './src/data/zonas.js';
+import { getZonaDetalle } from './src/data/zonasDetalle.js';
+import { POSTS } from './src/data/posts.js';
+import { VARIANTES } from './src/data/variantes.js';
+import { INTERIOR_FAQ } from './src/data/interiorFaq.js';
+import { FAQ_INDUSTRIA } from './src/data/industria.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DIST = join(__dirname, 'dist');
+const SSR_DIR = join(__dirname, 'dist-ssr');
 const SITE = 'https://www.electropowerok.com.ar';
 const OG_IMAGE = `${SITE}/og-image.jpg`;
 const OG_IMAGE_ALT =
   'ElectroPower | Electricistas en Escobar y Zona Norte de Buenos Aires';
+const DEFAULT_LASTMOD = '2026-11-16';
+const INTERIOR_PATH = '/obras-electricas-industriales-en-el-interior';
 
 const AREA_SERVED = [
   'Matheu',
@@ -23,6 +33,8 @@ const AREA_SERVED = [
   'San Isidro',
   'Vicente López',
   'Ciudad Autónoma de Buenos Aires',
+  'Campana',
+  'Zárate',
 ];
 
 const LOCAL_BUSINESS = {
@@ -31,13 +43,18 @@ const LOCAL_BUSINESS = {
   '@id': `${SITE}/#negocio`,
   name: 'ElectroPower',
   url: `${SITE}/`,
-  logo: `${SITE}/logo.png`,
+  logo: `${SITE}/logo-512.png`,
   image: OG_IMAGE,
   description:
     'Servicios eléctricos, climatización y construcción en Escobar y Zona Norte de Buenos Aires. Urgencias eléctricas 24 hs, instalaciones, tableros y mantenimiento.',
   telephone: '+5491163521258',
   email: 'electropowerconstrucciones@gmail.com',
   priceRange: '$$',
+  founder: {
+    '@type': 'Person',
+    name: 'Ángel Saldaño',
+    jobTitle: 'Fundador y Director Técnico',
+  },
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Hipólito Yrigoyen 450',
@@ -66,6 +83,13 @@ const LOCAL_BUSINESS = {
     },
   ],
   areaServed: AREA_SERVED,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: '+5491163521258',
+    contactType: 'customer service',
+    areaServed: 'AR',
+    availableLanguage: 'es',
+  },
   sameAs: [
     'https://www.facebook.com/profile.php?id=100057360523053',
     'https://www.instagram.com/electropowerok',
@@ -113,18 +137,159 @@ const SERVICES = [
   areaServed: AREA_SERVED,
 }));
 
-const breadcrumbs = (path, name) => ({
+const breadcrumbs = (steps, path) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE}/` },
-    { '@type': 'ListItem', position: 2, name, item: `${SITE}${path}` },
-  ],
+  itemListElement: steps.map((step, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: step.name,
+    item: `${SITE}${i === steps.length - 1 ? path : step.item}`,
+  })),
 });
+
+const faqSchema = (faqList) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqList.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+});
+
+const postFaq = (p) =>
+  (p.contenido || [])
+    .filter((b) => b.tipo === 'faq' && Array.isArray(b.items))
+    .flatMap((b) => b.items)
+    .filter((it) => it && it.pregunta && it.respuesta)
+    .map((it) => ({ q: it.pregunta, a: it.respuesta }));
+
+const profesionalIndustria = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'ElectroPower | Servicios para Industrias',
+  url: `${SITE}/industria`,
+  description:
+    'Instalaciones eléctricas industriales, media tensión de 13,2 kV y 33 kV, transformadores y mantenimiento programado para plantas y parques industriales del conurbano norte.',
+  provider: { '@id': `${SITE}/#negocio` },
+  areaServed: AREA_SERVED,
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Soluciones eléctricas para industria',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: 'Media Tensión' },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: 'Instalaciones industriales' },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: 'Transformadores' },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: 'Mantenimiento programado' },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: 'Grupos electrógenos' },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: 'Urgencias industriales' },
+      },
+    ],
+  },
+};
+
+const servicioSchema = (s) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: s.nombre,
+  url: `${SITE}/servicios/${s.slug}`,
+  description: s.description,
+  serviceType: s.nombre,
+  provider: { '@id': `${SITE}/#negocio` },
+  areaServed: AREA_SERVED,
+});
+
+const zonaSchema = (z) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `Electricista en ${z.ciudad}`,
+  url: `${SITE}/${z.slug}`,
+  description: z.description,
+  serviceType: 'Electricista',
+  provider: { '@id': `${SITE}/#negocio` },
+  areaServed: z.areas,
+});
+
+const servicioVarianteSchema = (v) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: v.h1,
+  url: `${SITE}/${v.slug}`,
+  description: v.intro,
+  serviceType: v.badge,
+  provider: { '@id': `${SITE}/#negocio` },
+  areaServed: AREA_SERVED,
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicios',
+    itemListElement: v.servicios.map((s, i) => ({
+      '@type': 'Offer',
+      position: i + 1,
+      itemOffered: { '@type': 'Service', name: s.nombre },
+    })),
+  },
+});
+
+const articuloSchema = (p) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: p.titulo,
+  description: p.extracto,
+  image: OG_IMAGE,
+  datePublished: p.fecha,
+  dateModified: p.actualizado || p.fecha,
+  inLanguage: 'es-AR',
+  articleSection: p.categoria,
+  keywords: p.keywords,
+  mainEntityOfPage: `${SITE}/noticias/${p.slug}`,
+  author: { '@type': 'Organization', name: 'ElectroPower', url: `${SITE}/` },
+  publisher: {
+    '@type': 'Organization',
+    name: 'ElectroPower',
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE}/logo-512.png`,
+      width: 512,
+      height: 512,
+    },
+  },
+});
+
+const fundadorSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Ángel Saldaño',
+  jobTitle: 'Fundador y Director Técnico',
+  worksFor: { '@id': `${SITE}/#negocio` },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Matheu',
+    addressRegion: 'Buenos Aires',
+    addressCountry: 'AR',
+  },
+};
 
 const ROUTES = {
   '/': {
-    title: 'ElectroPower | Electricista en Buenos Aires | Servicios Eléctricos',
+    title: 'Electricista en Escobar y Zona Norte | ElectroPower',
     description:
       'Electricistas en Escobar y Zona Norte de Buenos Aires. Urgencias eléctricas 24 hs, instalaciones eléctricas, tableros y climatización. Presupuesto sin cargo.',
     keywords:
@@ -132,28 +297,199 @@ const ROUTES = {
     schemas: [LOCAL_BUSINESS],
   },
   '/servicios': {
-    title: 'Servicios Eléctricos | Electricista en Buenos Aires y Zona Norte',
+    title: 'Servicios Eléctricos en Zona Norte | ElectroPower',
     description:
-      'Instalaciones eléctricas domiciliarias, comerciales e industriales en Buenos Aires. Tableros eléctricos, media tensión, transformadores, climatización y urgencias 24 hs.',
+      'Instalaciones eléctricas domiciliarias, comerciales e industriales en Buenos Aires. Tableros, media tensión, transformadores, climatización y urgencias 24 hs.',
     keywords:
       'servicios eléctricos buenos aires, instalaciones eléctricas, tableros eléctricos, media tensión, transformadores, climatización, reparación eléctrica, urgencias eléctricas 24 hs',
-    schemas: [LOCAL_BUSINESS, ...SERVICES, breadcrumbs('/servicios', 'Servicios')],
+    schemas: [
+      LOCAL_BUSINESS,
+      ...SERVICES,
+      breadcrumbs([{ name: 'Inicio', item: '/' }, { name: 'Servicios' }], '/servicios'),
+    ],
+  },
+  '/industria': {
+    title: 'Instalaciones Eléctricas Industriales en Zona Norte',
+    description:
+      'Instalaciones eléctricas para industrias en Escobar, Garín (Parque OKS/CIPO) y zona norte. Media tensión 13,2 kV y 33 kV, transformadores y mantenimiento.',
+    keywords:
+      'electricista industrial zona norte, instalaciones eléctricas industriales, media tensión industrias, mantenimiento eléctrico industrial, parque industrial garín, proveedor eléctrico escobar',
+    schemas: [
+      LOCAL_BUSINESS,
+      profesionalIndustria,
+      faqSchema(FAQ_INDUSTRIA),
+      breadcrumbs([{ name: 'Inicio', item: '/' }, { name: 'Industria' }], '/industria'),
+    ],
   },
   '/nosotros': {
     title: 'ElectroPower | Electricistas en Escobar y Zona Norte',
     description:
-      'Conocé ElectroPower: más de 6 años brindando servicios eléctricos, climatización y construcción en Escobar, Zona Norte y proyectos industriales en todo el país.',
+      'Conocé ElectroPower: más de 6 años brindando servicios eléctricos, climatización y construcción en Buenos Aires y provincias cercanas.',
     keywords:
       'empresa eléctrica escobar, electricistas zona norte, electro power, empresa de electricidad buenos aires',
-    schemas: [LOCAL_BUSINESS, breadcrumbs('/nosotros', 'Nosotros')],
+    schemas: [
+      LOCAL_BUSINESS,
+      fundadorSchema,
+      breadcrumbs([{ name: 'Inicio', item: '/' }, { name: 'Nosotros' }], '/nosotros'),
+    ],
+  },
+  '/presupuesto': {
+    title: 'Solicitá tu Presupuesto | ElectroPower',
+    description:
+      'Solicitá tu presupuesto de instalaciones eléctricas, climatización, media tensión y construcción en Escobar y zona norte. Te pasamos el alcance y el costo.',
+    keywords:
+      'presupuesto electricista escobar, solicitar presupuesto online, cotizar trabajo electrico zona norte, presupuesto sin cargo electricista',
+    schemas: [
+      LOCAL_BUSINESS,
+      breadcrumbs([{ name: 'Inicio', item: '/' }, { name: 'Presupuesto' }], '/presupuesto'),
+    ],
   },
   '/noticias': {
-    title: 'ElectroPower + Grupo Galán | Grupos Electrógenos 7 a 500 kVA',
+    title: 'Noticias y Novedades | ElectroPower',
     description:
-      'Alianza estratégica entre ElectroPower y Grupo Galán: venta, alquiler, instalación y servicio integral de grupos electrógenos de 7 a 500 kVA en Argentina.',
+      'Novedades, obras y alianzas de ElectroPower: noticias sobre mantenimiento eléctrico, media tensión y servicios en zona norte.',
     keywords:
-      'grupos electrógenos, grupo electrógeno 7 kva, grupo electrógeno 16 kva, alquiler grupos electrógenos, grupo galán, electropower',
-    schemas: [LOCAL_BUSINESS, breadcrumbs('/noticias', 'Noticias')],
+      'electropower, noticias, novedades, obras electricas industriales, mantenimiento electrico, media tension, zona norte',
+    schemas: [LOCAL_BUSINESS, breadcrumbs([{ name: 'Inicio', item: '/' }, { name: 'Noticias' }], '/noticias')],
+  },
+  '/consejos': {
+    title: 'Consejos Eléctricos | ElectroPower',
+    description:
+      'Consejos y guías de electricidad para hogares, comercios e industrias: precios, puesta a tierra, potencia y mantenimiento, por nuestro equipo técnico.',
+    keywords:
+      'consejos electricidad, guía instalación eléctrica, puesta a tierra, costo instalación eléctrica, seguridad eléctrica hogar, electropower',
+    schemas: [LOCAL_BUSINESS, breadcrumbs([{ name: 'Inicio', item: '/' }, { name: 'Consejos' }], '/consejos')],
+  },
+  ...SERVICIOS.reduce(
+    (acc, s) => ({
+      ...acc,
+      [`/servicios/${s.slug}`]: {
+        title: s.title,
+        description: s.description,
+        keywords: s.keywords,
+        schemas: [
+          LOCAL_BUSINESS,
+          servicioSchema(s),
+          ...(s.faq && s.faq.length ? [faqSchema(s.faq)] : []),
+          breadcrumbs(
+            [{ name: 'Inicio', item: '/' }, { name: 'Servicios', item: '/servicios' }, { name: s.nombre }],
+            `/servicios/${s.slug}`
+          ),
+        ],
+      },
+    }),
+    {}
+  ),
+  ...ZONAS.reduce(
+    (acc, z) => {
+      const detalle = getZonaDetalle(z.slug);
+      return {
+        ...acc,
+        [`/${z.slug}`]: {
+          title: z.title,
+          description: z.description,
+          keywords: z.keywords,
+          lastmod: (detalle && detalle.actualizado) || DEFAULT_LASTMOD,
+          schemas: [
+            LOCAL_BUSINESS,
+            zonaSchema(z),
+            faqSchema([...z.faq, ...((detalle && detalle.faqExtra) || [])]),
+            breadcrumbs(
+              [
+                { name: 'Inicio', item: '/' },
+                { name: `Electricista en ${z.ciudad}` },
+              ],
+              `/${z.slug}`
+            ),
+          ],
+        },
+      };
+    },
+    {}
+  ),
+  ...POSTS.reduce(
+    (acc, p) => {
+      const faq = postFaq(p);
+      const esConsejo = p.tipo === 'consejo';
+      return {
+        ...acc,
+        [`/noticias/${p.slug}`]: {
+          title: p.seoTitle,
+          description: p.seoDescription,
+          keywords:
+            p.keywords || 'electropower, grupos electrógenos, grupo galán, noticias',
+          ogType: 'article',
+          lastmod: p.actualizado || p.fecha,
+          schemas: [
+            articuloSchema(p),
+            ...(faq.length ? [faqSchema(faq)] : []),
+            breadcrumbs(
+              [
+                { name: 'Inicio', item: '/' },
+                {
+                  name: esConsejo ? 'Consejos' : 'Noticias',
+                  item: esConsejo ? '/consejos' : '/noticias',
+                },
+                { name: p.titulo },
+              ],
+              `/noticias/${p.slug}`
+            ),
+          ],
+        },
+      };
+    },
+    {}
+  ),
+  ...VARIANTES.reduce(
+    (acc, v) => ({
+      ...acc,
+      [`/${v.slug}`]: {
+        title: v.title,
+        description: v.description,
+        keywords: v.keywords,
+        schemas: [
+          LOCAL_BUSINESS,
+          servicioVarianteSchema(v),
+          faqSchema(v.faq),
+          breadcrumbs(
+            [{ name: 'Inicio', item: '/' }, { name: v.h1 }],
+            `/${v.slug}`
+          ),
+        ],
+      },
+    }),
+    {}
+  ),
+  [INTERIOR_PATH]: {
+    title: 'Obras Eléctricas Industriales en el Interior | ElectroPower',
+    description:
+      'Obras eléctricas industriales en Córdoba, Santa Fe, Entre Ríos y La Pampa: media tensión, transformadores y mantenimiento, con logística y documentación.',
+    keywords:
+      'obras electricas industriales interior, electricista industrial cordoba, electricista industrial santa fe, media tension entre rios, transformadores la pampa, obras electricas industriales',
+    lastmod: DEFAULT_LASTMOD,
+    schemas: [
+      LOCAL_BUSINESS,
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'Obras eléctricas industriales en el interior',
+        url: `${SITE}${INTERIOR_PATH}`,
+        description:
+          'Instalaciones eléctricas industriales, media tensión, transformadores y mantenimiento programado para plantas y establecimientos productivos en Córdoba, Santa Fe, Entre Ríos y La Pampa.',
+        serviceType: 'Instalaciones eléctricas industriales',
+        provider: { '@id': `${SITE}/#negocio` },
+        areaServed: ['Córdoba', 'Santa Fe', 'Entre Ríos', 'La Pampa'],
+      },
+      faqSchema(INTERIOR_FAQ),
+      breadcrumbs(
+        [
+          { name: 'Inicio', item: '/' },
+          { name: 'Industria', item: '/industria' },
+          { name: 'Obras en el interior' },
+        ],
+        INTERIOR_PATH
+      ),
+    ],
   },
   '/terminos': {
     title: 'Términos de Servicio y Política de Privacidad | ElectroPower',
@@ -178,7 +514,7 @@ const buildHeadInjections = (path, route) => {
   const tags = [
     `<link rel="canonical" href="${url}" />`,
     `<meta name="robots" content="${route.robots || 'index, follow'}" />`,
-    `<meta property="og:type" content="website" />`,
+    `<meta property="og:type" content="${route.ogType || 'website'}" />`,
     `<meta property="og:site_name" content="ElectroPower" />`,
     `<meta property="og:locale" content="es_AR" />`,
     `<meta property="og:title" content="${route.title}" />`,
@@ -198,7 +534,7 @@ const buildHeadInjections = (path, route) => {
   ];
 
   if (path === '/') {
-    const assets = readdirSync(join(DIST, 'assets'));
+    const assets = ASSET_FILES;
     const desktop = assets.find((f) => /^fondohero-.*\.webp$/.test(f));
     const mobile = assets.find((f) => /^fondoheroalt-.*\.webp$/.test(f));
     if (desktop) {
@@ -213,17 +549,61 @@ const buildHeadInjections = (path, route) => {
     }
   }
 
+  const logoAsset = ASSET_FILES.find((f) => /^logo-.*\.png$/.test(f));
+  if (logoAsset) {
+    tags.unshift(
+      `<link rel="preload" as="image" href="/assets/${logoAsset}" fetchpriority="high" />`
+    );
+  }
+
+  const headingFont = ASSET_FILES.find((f) => /^Montserrat-800.*\.woff2$/.test(f));
+  const bodyFont = ASSET_FILES.find((f) => /^OpenSans-400.*\.woff2$/.test(f));
+  if (headingFont) {
+    tags.unshift(
+      `<link rel="preload" as="font" type="font/woff2" href="/assets/${headingFont}" crossorigin />`
+    );
+  }
+  if (bodyFont) {
+    tags.unshift(
+      `<link rel="preload" as="font" type="font/woff2" href="/assets/${bodyFont}" crossorigin />`
+    );
+  }
+
   return `    ${tags.join('\n    ')}\n`;
 };
 
+const buildSitemap = () => {
+  const entries = Object.entries(ROUTES)
+    .filter(([, route]) => !(route.robots || '').includes('noindex'))
+    .map(([path, route]) => {
+      const loc = `${SITE}${path === '/' ? '/' : path}`;
+      const changefreq = path === '/' || path === '/servicios' ? 'weekly' : 'monthly';
+      const priority =
+        path === '/'
+          ? '1.0'
+          : path === '/servicios'
+            ? '0.9'
+            : path.includes('/servicios/') || path === INTERIOR_PATH
+              ? '0.8'
+              : '0.7';
+      const lastmod = route.lastmod || DEFAULT_LASTMOD;
+      return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+    });
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n\n${entries.join(
+    '\n\n'
+  )}\n\n</urlset>\n`;
+};
+
+const ASSET_FILES = readdirSync(join(DIST, 'assets'));
 const template = readFileSync(join(DIST, 'index.html'), 'utf-8');
 const { render } = await import(
-  pathToFileURL(join(DIST, 'server', 'entry-server.js')).href
+  pathToFileURL(join(SSR_DIR, 'entry-server.js')).href
 );
 
 for (const [path, route] of Object.entries(ROUTES)) {
-  const appHtml = render(path).replace(
-    /<link rel="preload" as="image" href="[^"]*"\/?>/g,
+  const appHtml = (await render(path)).replace(
+    /<link\b[^>]*\brel="preload"[^>]*>/g,
     ''
   );
 
@@ -233,7 +613,7 @@ for (const [path, route] of Object.entries(ROUTES)) {
   );
   html = html.replace(/<title>.*<\/title>/, `<title>${route.title}</title>`);
   html = html.replace(
-    /(<meta name="description" content=").*("\/>)/,
+    /(<meta name="description" content=")[^"]*("\s*\/>)/,
     `$1${route.description}$2`
   );
   html = html.replace(
@@ -252,5 +632,11 @@ for (const [path, route] of Object.entries(ROUTES)) {
   writeFileSync(outPath, html);
   console.log(`Prerenderizado: ${path} -> ${outPath.replace(__dirname, '.')}`);
 }
+
+writeFileSync(join(DIST, 'sitemap.xml'), buildSitemap());
+const sitemapCount = Object.entries(ROUTES).filter(
+  ([, r]) => !(r.robots || '').includes('noindex')
+).length;
+console.log(`Sitemap generado con ${sitemapCount} URLs en dist/sitemap.xml`);
 
 console.log('\nPrerender completado.');

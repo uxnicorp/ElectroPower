@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import './Gallery.css';
 import img1 from '../../assets/imagenGaleria(1).webp';
 import img2 from '../../assets/imagenGaleria(2).webp';
@@ -24,6 +25,42 @@ import img22 from '../../assets/imagenGaleria(22).webp';
 import img23 from '../../assets/imagenGaleria(23).webp';
 import img24 from '../../assets/imagenGaleria(24).webp';
 import img25 from '../../assets/imagenGaleria(25).webp';
+
+const GALLERY_DIMS = {
+  1: [384, 517], 2: [530, 776], 3: [663, 882], 4: [680, 492],
+  5: [588, 795], 6: [1204, 923], 7: [1214, 903], 8: [416, 953],
+  9: [869, 685], 10: [884, 660], 11: [662, 894], 12: [591, 582],
+  13: [494, 834], 14: [719, 461], 15: [717, 523], 16: [1400, 622],
+  17: [904, 1392], 18: [960, 1280], 19: [227, 505], 20: [233, 517],
+  22: [1400, 1867], 23: [720, 1600], 24: [960, 1280], 25: [960, 1280],
+};
+
+const IMAGE_ALTS = {
+  1: 'Instalaciones eléctricas industriales en zona norte de Escobar',
+  2: 'Mantenimiento de tableros eléctricos industriales en Escobar',
+  3: 'Cableado y tendido eléctrico en zona norte',
+  4: 'Electricista comercial: proyectos eléctricos para locales en zona norte',
+  5: 'Instalación de luminarias LED por electricistas en Escobar',
+  6: 'Montaje de tableros eléctricos trifásicos en zona norte',
+  7: 'Electricista industrial trabajos en altura en plantas de zona norte',
+  8: 'Medición de puesta a tierra en instalaciones eléctricas de Escobar',
+  9: 'Automatización y tableros de control industriales en zona norte',
+  10: 'Instalaciones eléctricas residenciales en Escobar y zona norte',
+  11: 'Mantenimiento preventivo eléctrico de industrias en zona norte',
+  12: 'Tendido de cableado de potencia para industrias en Escobar',
+  13: 'Instalación de transformadores eléctricos en zona norte',
+  14: 'Grupos electrógenos y sistemas de emergencia eléctrica',
+  15: 'Conexiones y empalmes de instalaciones eléctricas',
+  16: 'Inspección de instalaciones eléctricas industriales en zona norte',
+  17: 'Obra eléctrica desde cero en construcción, Escobar',
+  18: 'Armado de gabinetes de control eléctrico industrial',
+  19: 'Iluminación exterior con electricistas en Escobar y zona norte',
+  20: 'Medición de calidad de energía en instalaciones eléctricas',
+  21: 'Electricista instalación industrial en altura en zona norte',
+  22: 'Equipo de electricistas ElectroPower en obra en zona norte',
+  23: 'Instalación de transformador trifásico con grúa en zona norte',
+  24: 'Montaje de tablero eléctrico trifásico en Escobar',
+};
 
 const Gallery = () => {
   const [selectedImage, setSelectedImage] = useState(null);
@@ -242,8 +279,11 @@ const Gallery = () => {
               <div className="gallery-image-wrapper">
                 <img 
                   src={image.src} 
-                  alt={image.title}
+                  alt={IMAGE_ALTS[image.id] || image.title}
+                  width={GALLERY_DIMS[image.id]?.[0]}
+                  height={GALLERY_DIMS[image.id]?.[1]}
                   loading="lazy"
+                  decoding="async"
                 />
                 <div className="gallery-expand-icon">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -270,8 +310,8 @@ const Gallery = () => {
 
       </div>
 
-      {/* Modal para imagen ampliada */}
-      {selectedImage && (
+      {/* Modal para imagen ampliada — portaled to body to avoid fixed containing-block issue */}
+      {selectedImage && createPortal(
         <div className="gallery-modal" onClick={closeModal}>
           <div className="gallery-modal-content" onClick={(e) => e.stopPropagation()}>
             <button className="gallery-modal-close" onClick={closeModal}>
@@ -280,9 +320,10 @@ const Gallery = () => {
                 <line x1="6" y1="6" x2="18" y2="18"/>
               </svg>
             </button>
-            <img src={selectedImage.src} alt={selectedImage.title} />
+            <img src={selectedImage.src} alt={IMAGE_ALTS[selectedImage.id] || selectedImage.title} />
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );
