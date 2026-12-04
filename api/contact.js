@@ -99,9 +99,11 @@ const buildHtml = (rows) => {
 <html lang="es">
   <body style="margin:0;padding:0;background:#f4f7fb;font-family:Arial,Helvetica,sans-serif">
     <div style="max-width:640px;margin:0 auto;padding:24px 16px">
-      <div style="background:#004f8c;border-radius:14px 14px 0 0;padding:22px 24px;color:#ffffff">
-        <h1 style="margin:0;font-size:20px">Nueva consulta desde el sitio web</h1>
-        <p style="margin:6px 0 0;font-size:13px;opacity:.85">ElectroPower · electropowerok.com.ar</p>
+      <div style="background:#003b6b;border-radius:14px 14px 0 0;padding:22px 24px;color:#ffffff">
+        <h1 style="margin:0;font-size:20px;color:#ffffff">Nueva consulta desde el sitio web</h1>
+        <p style="margin:6px 0 0;font-size:13px;color:#e6f0f8">
+          ElectroPower · <a href="https://www.electropowerok.com.ar" style="color:#ffffff;text-decoration:underline">electropowerok.com.ar</a>
+        </p>
       </div>
       <div style="background:#ffffff;border:1px solid #e2e9f1;border-top:0;border-radius:0 0 14px 14px;padding:8px 10px">
         <table role="presentation" style="width:100%;border-collapse:collapse">${cells}</table>
